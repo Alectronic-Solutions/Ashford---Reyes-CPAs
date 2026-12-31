@@ -13,4 +13,4 @@
 
 ## The vineyard
 
-`components/Vineyard.tsx` draws the rows in CSS 3D. The home page walks it through six seasons on scroll (`VineyardYear`), and pages without a header photo show one season (`PageHeader season={0..5}`). Reduced motion keeps the seasons but not the walk.
+`components/Vineyard.tsx` plays one walk down a vine row that lasts a year. It is 36 pictures rendered in Blender (`public/scenes/vineyard`, `d` for computers and `p` for upright screens), drawn on a canvas by `components/SceneFrames.tsx` and `lib/frames.ts`. The home page walks it through six seasons on scroll (`VineyardYear`), and pages without a header photo show one season (`PageHeader season={0..5}`). Reduced motion keeps the seasons but not the walk.

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 
 const rise: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -100,10 +100,11 @@ export function Rise({
   mask?: boolean;
   children: React.ReactNode;
 }) {
-  const reduced = useReducedMotion();
+  // Always the same variant. Swapping it for reduced motion after the server render left the headline clipped
+  // for good; MotionConfig already drops the movement.
   const Tag = as === 'li' ? motion.li : motion.div;
   return (
-    <Tag className={className} variants={mask && !reduced ? maskRise : rise} data-reveal>
+    <Tag className={className} variants={mask ? maskRise : rise} data-reveal>
       {children}
     </Tag>
   );

@@ -60,7 +60,7 @@ export default function Page({ params }: Props) {
           </RiseGroup>
           <RiseGroup as="ul" className="grid gap-10 md:col-span-7 md:gap-12 lg:grid-cols-2 lg:gap-x-8">
             {s.included.map((item) => (
-              <Rise as="li" key={item.name} className="rounded-lg border-l-4 border-accent pl-5">
+              <Rise as="li" key={item.name} className="border-t border-ink/25 pt-5">
                 <h3 className="font-display text-h3">
                   {item.name}
                 </h3>

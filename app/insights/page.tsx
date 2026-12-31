@@ -16,7 +16,7 @@ export default function Page() {
         title="Insights"
         lede="Short pieces on what to do this season, written for Lodi farms, businesses and families."
         note={insightNote}
-        photo={{ src: '/photos/harvest-hands.jpg', alt: 'Hands lifting a bunch of dark wine grapes from a harvest tub' }}
+        season={5}
       />
       <section aria-label="Articles" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
         <InsightCards items={insights} heading="h2" />

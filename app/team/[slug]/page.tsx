@@ -66,7 +66,7 @@ export default function Page({ params }: Props) {
               </Rise>
             ))}
             <Rise className="mt-10 grid gap-8 sm:grid-cols-2">
-              <div className="rounded-lg border-l-4 border-accent pl-5">
+              <div className="border-t border-ink/25 pt-5">
                 <h2 className="font-medium">Background</h2>
                 <ul className="mt-2 grid gap-1.5">
                   {p.background.map((b) => (
@@ -74,7 +74,7 @@ export default function Page({ params }: Props) {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-lg border-l-4 border-delta pl-5">
+              <div className="border-t border-ink/25 pt-5">
                 <h2 className="font-medium">Outside the office</h2>
                 <p className="mt-2">{p.outside}</p>
               </div>

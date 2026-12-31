@@ -5,43 +5,61 @@ import { Rise, RiseGroup } from './Reveal';
 import { Tilt } from './Depth';
 import { textLink } from './Button';
 
-/** Articles as a row: a photograph that leans toward the cursor, then the topic, title, summary and date. */
+/** The newest article gets the big photograph; the rest sit beside it as a list. */
 export function InsightCards({ items, heading: Title = 'h3' }: { items: Insight[]; heading?: 'h2' | 'h3' }) {
+  const alone = items.length === 1;
   return (
-    <RiseGroup as="ul" className={`grid gap-x-8 gap-y-14 ${items.length > 1 ? 'md:grid-cols-3' : ''}`}>
-      {items.map((a) => (
-        <Rise as="li" key={a.slug} className="text-center md:text-left">
-          <Tilt max={6}>
-            <Link prefetch={false}
-              href={`/insights/${a.slug}`}
-              tabIndex={-1}
-              aria-hidden="true"
-              className="relative block aspect-[3/2] overflow-hidden rounded-2xl bg-surface shadow-rest"
-            >
-              <Image
-                src={a.photo.src}
-                alt=""
-                fill
-                sizes="(min-width: 768px) 30vw, 100vw"
-                className="object-cover transition-transform duration-500 hover:scale-105"
-              />
-            </Link>
-          </Tilt>
-          <Title className="mt-6 text-h3">
-            <Link prefetch={false}
-              href={`/insights/${a.slug}`}
-              className="hover:underline hover:decoration-accent hover:decoration-2 hover:underline-offset-4"
-            >
-              {a.title}
-            </Link>
-          </Title>
-          <p className="mx-auto mt-4 max-w-[46ch] md:mx-0">{a.summary}</p>
-          <p className="mt-4 text-small">
-            <span className="font-medium text-accent">{a.topic}</span>. <time dateTime={a.date}>{formatDate(a.date)}</time>,{' '}
-            {a.minutes} minute read
-          </p>
-        </Rise>
-      ))}
+    <RiseGroup as="ul" className={`grid gap-x-12 gap-y-12 ${alone ? '' : 'md:grid-cols-12'}`}>
+      {items.map((a, i) => {
+        const lead = i === 0;
+        return (
+          <Rise
+            as="li"
+            key={a.slug}
+            className={
+              alone
+                ? ''
+                : lead
+                  ? 'md:col-span-7 md:row-span-2'
+                  : 'grid content-start gap-6 border-t border-ink/25 pt-6 sm:grid-cols-[9rem_1fr] md:col-span-5'
+            }
+          >
+            <Tilt max={lead ? 4 : 6}>
+              <Link
+                prefetch={false}
+                href={`/insights/${a.slug}`}
+                tabIndex={-1}
+                aria-hidden="true"
+                className={`relative block overflow-hidden rounded-2xl bg-surface shadow-rest ${lead ? 'aspect-[3/2]' : 'aspect-[3/2] sm:aspect-square'}`}
+              >
+                <Image
+                  src={a.photo.src}
+                  alt=""
+                  fill
+                  sizes={lead ? '(min-width: 768px) 56vw, 100vw' : '(min-width: 640px) 9rem, 100vw'}
+                  className="object-cover transition-transform duration-500 hover:scale-105"
+                />
+              </Link>
+            </Tilt>
+            <div>
+              <Title className={lead ? 'mt-7 text-h3 md:text-h2' : 'text-h3'}>
+                <Link
+                  prefetch={false}
+                  href={`/insights/${a.slug}`}
+                  className="hover:underline hover:decoration-accent hover:decoration-2 hover:underline-offset-4"
+                >
+                  {a.title}
+                </Link>
+              </Title>
+              <p className="mt-4 max-w-[52ch]">{a.summary}</p>
+              <p className="mt-4 text-small">
+                <span className="font-medium text-accent">{a.topic}</span>. <time dateTime={a.date}>{formatDate(a.date)}</time>,{' '}
+                {a.minutes} minute read
+              </p>
+            </div>
+          </Rise>
+        );
+      })}
     </RiseGroup>
   );
 }

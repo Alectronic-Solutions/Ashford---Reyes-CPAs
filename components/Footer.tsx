@@ -29,10 +29,10 @@ export function Footer() {
     <footer className="slab overflow-hidden bg-ink text-bg">
       {/* The close: one last, plain ask before the details. */}
       <div className="mx-auto max-w-[90rem] px-5 pb-16 pt-20 text-center md:px-8 md:pb-24 md:pt-32 md:text-left">
-        <h2 className="text-h2 lg:text-display">Talk to us before December&nbsp;31.</h2>
+        <h2 className="text-h2 lg:text-display">Start with a conversation.</h2>
         <div className="mt-8 flex flex-col gap-6 md:mt-12 md:flex-row md:items-center md:justify-between md:gap-8">
           <p className="mx-auto max-w-[44ch] text-statement md:mx-0">
-            The fall planning meeting is where this year&rsquo;s tax bill is decided. The first conversation is free.
+            Most of a tax bill is decided before the return is ever filed. Yours costs nothing to start.
           </p>
           <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <Link prefetch={false} href="/contact" className={buttonClass}>

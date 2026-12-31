@@ -36,6 +36,12 @@ export default function Page() {
           ],
         },
         {
+          heading: 'The chat on this website',
+          body: [
+            'Questions you type into the chat go to an AI service so it can answer from this website. Please leave out anything private, especially Social Security numbers, income or account details. Those belong in the secure upload portal.',
+          ],
+        },
+        {
           heading: 'How we protect it',
           body: [
             'Documents travel through an encrypted upload portal rather than email. Access to client files is limited to the people working on them, and paper records are kept in locked storage at the Lodi office and shredded when no longer needed.',

@@ -14,8 +14,6 @@ const config: Config = {
         ink: '#15201B',
         accent: '#7A1F34',
         delta: '#2E5B52',
-        // The faces of the year wheel: one step darker than the green they turn on.
-        'delta-deep': '#22463F',
       },
       fontFamily: {
         display: ['var(--font-fraunces)', 'Georgia', 'serif'],

@@ -2,11 +2,13 @@ import type { Metadata, Viewport } from 'next';
 import { Fraunces, Figtree } from 'next/font/google';
 import './globals.css';
 import { Motion } from '@/components/Motion';
+import { DemoChat } from '@/components/DemoChat';
+import { DemoNotice } from '@/components/DemoNotice';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { MobileActionBar } from '@/components/MobileActionBar';
 import { withBase } from '@/lib/basePath';
-import { contactInfo, site } from '@/lib/site';
+import { site } from '@/lib/site';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -46,6 +48,8 @@ export const metadata: Metadata = {
     title: `${site.name} | Tax and advisory in Lodi, California`,
     description: site.description,
   },
+  // A demo for a fictional firm: it must never be listed as a real one.
+  robots: { index: false, follow: false },
   formatDetection: { telephone: false },
 };
 
@@ -53,40 +57,10 @@ export const viewport: Viewport = {
   themeColor: '#F3F5F0',
 };
 
-// Tells search engines what the firm is and where to find it.
-const firmData = {
-  '@context': 'https://schema.org',
-  '@type': 'AccountingService',
-  name: site.name,
-  description: site.description,
-  url: site.url,
-  telephone: contactInfo.phoneHref.replace('tel:', ''),
-  email: contactInfo.email,
-  image: `${site.url}/opengraph-image.png`,
-  logo: `${site.url}/icons/icon-512.png`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: contactInfo.city,
-    addressRegion: contactInfo.region,
-    addressCountry: 'US',
-  },
-  areaServed: [...contactInfo.towns, 'San Joaquin County', 'Lodi AVA'],
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-    opens: '08:00',
-    closes: '17:00',
-  },
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${figtree.variable}`}>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(firmData) }}
-        />
         <noscript>
           <style>{'[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}'}</style>
         </noscript>
@@ -97,10 +71,40 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Motion>
+          <DemoNotice />
           <Navbar />
           <main id="main" tabIndex={-1} className="outline-none focus-visible:shadow-none">{children}</main>
           <Footer />
           <MobileActionBar />
+          <DemoChat
+            site="ashford-reyes"
+            name={site.shortName}
+            note="AI assistant for a fictional firm. It gives general information, not tax advice, and it can make mistakes."
+            greeting="Hi. Ask me about our services, how we work, or when the federal tax dates fall. What can I help with?"
+            starters={['When is my next estimated payment due?', 'What does bookkeeping cost?', 'I am behind on my books']}
+            base={withBase('')}
+            pages={{
+              '/services': 'the Services page',
+              '/industries': 'the Who we serve page',
+              '/how-it-works': 'the How it works page',
+              '/team': 'the Team page',
+              '/faq': 'the FAQ page',
+              '/client-center': 'the Client center',
+              '/contact': 'the Contact page',
+            }}
+            theme={{
+              '--chat-main': '#15201B',
+              '--chat-on-main': '#F3F5F0',
+              '--chat-paper': '#F3F5F0',
+              '--chat-card': '#E3E8DF',
+              '--chat-ink': '#15201B',
+              '--chat-line': 'rgb(21 32 27 / 0.2)',
+              '--chat-radius': '0.75rem',
+              '--chat-font': 'var(--font-figtree), system-ui, sans-serif',
+              '--chat-head-font': 'var(--font-fraunces), Georgia, serif',
+              '--chat-lift': 'var(--action-bar-h, 0px)',
+            }}
+          />
         </Motion>
       </body>
     </html>

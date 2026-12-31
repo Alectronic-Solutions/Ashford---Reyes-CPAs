@@ -7,7 +7,6 @@ export const metadata = pageMetadata({
   title: 'Message received',
   description: 'Thank you for writing to Ashford and Reyes CPAs.',
   path: '/thanks',
-  index: false,
 });
 
 // FormSubmit sends visitors here once a message is delivered. Unused while site.formsLive is false.

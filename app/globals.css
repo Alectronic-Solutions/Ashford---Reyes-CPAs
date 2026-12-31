@@ -127,49 +127,15 @@
   }
 }
 
-/*
-  The one gradient on the page, allowed for the hero by the brief: a dark #15201B scrim under the text.
-  The vineyard clip is bright at the top (sky) and busy in the middle (vines), so the scrim is light
-  over the sky and deepest along the bottom and left, where the headline and the buttons sit.
-*/
-/*
-  Colour grade for the vineyard clip. The raw footage is canary yellow and lime green, louder than the
-  muted sage, forest and burgundy of the rest of the site. Mute it, then wash it toward the site teal.
-*/
-.hero-grade {
-  filter: saturate(0.6) contrast(0.95) brightness(0.96);
+/* The hand on the year ring turns about the middle of its drawing, from January to today. */
+.year-hand {
+  transform-origin: 300px 300px;
+  animation: year-hand 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-tint {
-  background-color: #2e5b52;
-  mix-blend-mode: color;
-  opacity: 0.3;
-}
-
-.hero-scrim {
-  background-image: linear-gradient( /* taste-skill-ignore: hero scrim, allowed by the brief */
-    180deg,
-    rgb(21 32 27 / 0.25) 0%,
-    rgb(21 32 27 / 0.45) 35%,
-    rgb(21 32 27 / 0.86) 72%,
-    rgb(21 32 27 / 0.92) 100%
-  );
-}
-
-@media (min-width: 768px) {
-  .hero-scrim {
-    background-image:
-      linear-gradient( /* taste-skill-ignore: hero scrim, allowed by the brief */
-        90deg,
-        rgb(21 32 27 / 0.72) 0%,
-        rgb(21 32 27 / 0.5) 55%,
-        rgb(21 32 27 / 0.1) 100%
-      ),
-      linear-gradient( /* taste-skill-ignore: hero scrim, allowed by the brief */
-        180deg,
-        rgb(21 32 27 / 0) 30%,
-        rgb(21 32 27 / 0.7) 100%
-      );
+@keyframes year-hand {
+  from {
+    transform: rotate(0deg);
   }
 }
 
@@ -184,6 +150,10 @@
   *::after {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+  }
+
+  .year-hand {
+    animation: none;
   }
 
   .hover\:scale-105:hover,

@@ -165,7 +165,7 @@ export function Navbar() {
           aria-label="Primary"
           className={`mx-auto flex max-w-page items-center justify-between gap-4 px-5 py-3.5 transition-[padding] duration-300 md:gap-6 md:px-8 md:py-4 ${scrolled ? 'xl:py-2.5' : 'xl:py-5'}`}
         >
-          <Link href="/" aria-label="Ashford and Reyes CPAs, home" className="-my-2.5 whitespace-nowrap py-2.5">
+          <Link href="/" className="-my-2.5 whitespace-nowrap py-2.5">
             <Logo />
           </Link>
           <div className="flex shrink-0 items-center gap-3 xl:gap-6 2xl:gap-8">

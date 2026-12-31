@@ -1,5 +1,5 @@
 import { Hero } from '@/components/Hero';
-import { ProofStrip, Stories, Testimonials } from '@/components/Proof';
+import { Stories, Testimonials } from '@/components/Proof';
 import { WhatWeDo } from '@/components/WhatWeDo';
 import { WhoWeServe } from '@/components/WhoWeServe';
 import { YearAhead } from '@/components/YearAhead';
@@ -14,14 +14,13 @@ import { insights } from '@/lib/insights';
 
 /*
   The page alternates whole fields of colour so it reads as chapters, not one long sheet:
-  ink (hero, figures), paper (services, clients), wine (stories), green (the year), paper (steps),
+  paper (hero, services, clients), wine (stories), green (the year), paper (steps),
   ink (quotes), paper (team), sage (insights), paper (questions), sage (booking).
 */
 export default function Home() {
   return (
     <>
       <Hero buildToday={localToday()} />
-      <ProofStrip />
       <WhatWeDo />
       <WhoWeServe />
       <Stories stories={stories} />

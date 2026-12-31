@@ -11,13 +11,11 @@ export function pageMetadata({
   title,
   description,
   path,
-  index = true,
   image,
 }: {
   title: string;
   description: string;
   path: string;
-  index?: boolean;
   image?: string;
 }): Metadata {
   // The key must be absent, not undefined, on pages with a card file of their own, or it hides that card.
@@ -28,6 +26,6 @@ export function pageMetadata({
     alternates: { canonical: withBase(path) },
     openGraph: { type: 'website', siteName: site.name, locale: site.locale, title, description, url: withBase(path), ...card },
     twitter: { card: 'summary_large_image', title, description, ...card },
-    robots: index ? undefined : { index: false, follow: true },
+    robots: { index: false, follow: false },
   };
 }

@@ -1,13 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { animate, motion, useMotionValue, useMotionValueEvent } from 'framer-motion';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Rise, RiseGroup } from './Reveal';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
 import {
   audiences,
   daysAwayText,
-  deadlineCount,
   deadlinesInMonth,
   defaultAudience,
   icsFor,
@@ -20,7 +17,6 @@ import {
 } from './yearAheadRules';
 
 const iso = ({ y, m, d }: Ymd) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-const STEP = 30; // degrees between neighbouring months on the wheel
 const wrap = (n: number) => ((n % 12) + 12) % 12;
 
 /** Arrow keys, Home and End over a row of radio-style buttons. Returns the index to move to, or -1. */
@@ -41,33 +37,21 @@ export function YearAheadPanel({ buildToday }: { buildToday: Ymd }) {
     setAudience(next);
   };
   const [today, setToday] = useState<Ymd>(buildToday);
-  // `turns` counts steps around the wheel without wrapping, so December to January turns forward.
+  // `turns` counts steps without wrapping, so December to January turns forward.
   const [turns, setTurns] = useState(buildToday.m - 1);
   const month = wrap(turns) + 1;
-  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const angle = useMotionValue(-(buildToday.m - 1) * STEP);
-  // The month facing the visitor right now, mid-drag or mid-spin included. Only it and its near
-  // neighbours are drawn; the rest of the ring is out of sight anyway and would only sit behind them.
-  const [facing, setFacing] = useState(buildToday.m - 1);
-  useMotionValueEvent(angle, 'change', (v) => setFacing(wrap(Math.round(-v / STEP))));
   const audienceRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const monthRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const drag = useRef<{ x: number; start: number; width: number; moved: boolean } | null>(null);
-  // A drag ends with a click on whichever face is under the pointer; that click is not a choice.
-  const lastDrag = useRef(0);
-
   // The build date is only a default. From here on the visitor's own date decides.
   useEffect(() => {
     const now = localToday();
     setToday(now);
     setTurns(now.m - 1);
-    angle.set(-(now.m - 1) * STEP);
-  }, [angle]);
+  }, []);
 
   function turnTo(next: number) {
     setChanged(true);
     setTurns(next);
-    animate(angle, -next * STEP, reduced ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 20 });
   }
 
   /** Go to a month by the shortest way round. */
@@ -75,29 +59,6 @@ export function YearAheadPanel({ buildToday }: { buildToday: Ymd }) {
     let delta = wrap(m - 1 - turns);
     if (delta > 6) delta -= 12;
     turnTo(turns + delta);
-  }
-
-  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
-    const face = event.currentTarget.querySelector<HTMLElement>('[data-face]');
-    drag.current = { x: event.clientX, start: angle.get(), width: face?.offsetWidth ?? 200, moved: false };
-  }
-
-  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    const d = drag.current;
-    if (!d) return;
-    const dx = event.clientX - d.x;
-    if (!d.moved && Math.abs(dx) < 6) return;
-    if (!d.moved) event.currentTarget.setPointerCapture(event.pointerId);
-    d.moved = true;
-    angle.set(d.start + (dx / d.width) * STEP);
-  }
-
-  function onPointerUp() {
-    const d = drag.current;
-    drag.current = null;
-    if (!d?.moved) return;
-    lastDrag.current = Date.now();
-    turnTo(Math.round(-angle.get() / STEP));
   }
 
   function onAudienceKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -145,7 +106,7 @@ export function YearAheadPanel({ buildToday }: { buildToday: Ymd }) {
           </Rise>
           <Rise className="md:col-span-7 md:pt-3">
             <p className="mx-auto max-w-[38ch] text-statement md:mx-0">
-              Turn the wheel to any month and see what it asks of you, and what we do about it.
+              Pick any month and see what it asks of you, and what we do about it.
             </p>
           </Rise>
         </div>
@@ -177,50 +138,6 @@ export function YearAheadPanel({ buildToday }: { buildToday: Ymd }) {
           </div>
         </Rise>
       </RiseGroup>
-
-      {/* The wheel: twelve months stood around a ring. Drag it, or use the controls under it. */}
-      <div
-        className="relative mx-auto mt-10 h-[13rem] max-w-[110rem] cursor-grab touch-pan-y select-none [--face-w:7rem] [perspective:1100px] active:cursor-grabbing md:mt-16 md:h-[19rem] md:[--face-w:15rem] md:[perspective:1800px]"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        aria-hidden="true"
-      >
-        <motion.div
-          className="absolute left-1/2 top-1/2 h-0 w-0 [transform-style:preserve-3d]"
-          style={{ rotateY: angle, z: 'calc(var(--face-w) * -1.866)' }}
-        >
-          {monthNames.map((name, i) => {
-            const on = i + 1 === month;
-            const count = deadlineCount(audience, i + 1);
-            const away = Math.min(Math.abs(i - facing), 12 - Math.abs(i - facing));
-            if (away > 2) return null;
-            return (
-              <div
-                key={name}
-                data-face
-                onClick={() => Date.now() - lastDrag.current > 250 && goToMonth(i + 1)}
-                className={`absolute top-[-5.5rem] ${away === 2 ? 'hidden lg:flex' : 'flex'} h-[11rem] w-[var(--face-w)] flex-col justify-between rounded-2xl p-4 transition-[background-color,color,opacity] duration-300 [backface-visibility:hidden] md:top-[-8rem] md:h-[16rem] md:p-6 ${
-                  on ? 'bg-bg text-ink shadow-lift' : 'bg-delta-deep text-bg'
-                }`}
-                style={{
-                  left: 'calc(var(--face-w) / -2)',
-                  opacity: 1 - away * 0.11,
-                  transform: `rotateY(${i * STEP}deg) translateZ(calc(var(--face-w) * 1.866))`,
-                }}
-              >
-                <span className="font-display text-h2 font-semibold">
-                  {name.slice(0, 3)}
-                </span>
-                <span className="text-small font-medium">
-                  {count === 0 ? 'No federal dates' : count === 1 ? '1 federal date' : `${count} federal dates`}
-                </span>
-              </div>
-            );
-          })}
-        </motion.div>
-      </div>
 
       <RiseGroup className="mx-auto max-w-[90rem]">
         <Rise className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 md:mt-12 md:justify-start">

@@ -380,8 +380,7 @@ export function deadlinesInMonth(audience: Audience, today: Ymd, month: number):
     .sort((a, b) => toUtc(a.date) - toUtc(b.date));
 }
 
-export const deadlineCount = (audience: Audience, month: number) =>
-  rules.filter((rule) => rule.month === month && rule.for[audience]).length;
+
 
 /** Every date in the coming twelve months as an iCalendar file, one all-day event each. */
 export function icsFor(audience: Audience, today: Ymd): string {

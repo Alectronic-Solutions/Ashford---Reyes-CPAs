@@ -62,7 +62,7 @@ export function Logo({ light = false, size = 'md' }: { light?: boolean; size?: '
       <LogoMark light={light} className={`${mark} shrink-0`} />
       <span className="flex flex-col">
         <span className={`font-display ${name} font-semibold leading-tight tracking-tight`}>Ashford and Reyes</span>
-        <span className="text-[0.6875rem] font-medium uppercase leading-none tracking-[0.28em] opacity-80">CPAs</span>
+        <span className="mt-0.5 text-[0.875rem] font-medium leading-none">CPAs</span>
       </span>
     </span>
   );

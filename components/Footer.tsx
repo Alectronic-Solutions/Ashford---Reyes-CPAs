@@ -49,7 +49,7 @@ export function Footer() {
         <div className="grid gap-12 rounded-3xl bg-bg/[0.06] p-6 md:p-10 lg:grid-cols-12 lg:gap-8">
           {/* The firm, where it works, and how to reach it. */}
           <div className="text-center md:text-left lg:col-span-4">
-            <Link href="/" aria-label="Ashford and Reyes CPAs, home" className="inline-block">
+            <Link href="/" className="inline-block">
               <Logo light size="lg" />
             </Link>
             <p className="mx-auto mt-3 max-w-[36ch] text-bg/85 md:mx-0">
@@ -161,7 +161,7 @@ export function Footer() {
             Back to top
           </a>
           <p>
-            Website by{' '}
+            Fictional firm. Demo site by{' '}
             <a href="https://alectronicsolutions.com" className={plainLink}>
               Alectronic Solutions
             </a>

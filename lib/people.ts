@@ -28,7 +28,7 @@ export const people: Person[] = glue([
       'Marcus has worked with Lodi growers and wineries for more than twenty years. He started in the firm’s back room preparing Schedule F returns during harvest, and now leads the farm and winery practice.',
       'Most of his time goes to the long conversations: which entity should hold the land, how the next generation buys in, and what a family can afford to pay the parents who step back.',
     ],
-    background: ['California CPA', 'B.S. Accounting, University of the Pacific', 'Member, AICPA and California Society of CPAs'],
+    background: ['California CPA', 'B.S. Accounting, University of the Pacific'],
     outside: 'Coaches youth soccer and keeps a small block of old-vine zinfandel that he insists is a hobby.',
   },
   {
@@ -55,7 +55,7 @@ export const people: Person[] = glue([
     bio: [
       'Daniel looks after the firm’s small business clients: shops, contractors, restaurants and clinics. He reviews their books each month and is usually the first call before an owner signs anything.',
     ],
-    background: ['California CPA', 'B.S. Business Administration, CSU Stanislaus', 'QuickBooks ProAdvisor'],
+    background: ['California CPA', 'B.S. Business Administration, CSU Stanislaus'],
     outside: 'Runs the Lodi Lake loop most mornings and cooks for anyone who will sit still.',
   },
   {
@@ -69,7 +69,7 @@ export const people: Person[] = glue([
       'Amara manages family returns from first meeting to filing. She is known for walking clients through their return line by line until it makes sense.',
       'She also handles rentals, education credits and the returns that come with caring for a parent.',
     ],
-    background: ['California CPA', 'B.A. Economics, UC Davis', 'Member, California Society of CPAs'],
+    background: ['California CPA', 'B.A. Economics, UC Davis'],
     outside: 'Volunteers with a free tax help program each spring and grows far too many tomatoes.',
   },
   {
@@ -82,7 +82,7 @@ export const people: Person[] = glue([
     bio: [
       'Ruth leads the bookkeeping team and has closed more months of books than anyone at the firm. When a client is a year behind, she is the one who rebuilds it.',
     ],
-    background: ['Certified bookkeeper', 'QuickBooks ProAdvisor, Advanced', 'Thirty years in farm and small business books'],
+    background: ['Certified bookkeeper', 'Thirty years in farm and small business books'],
     outside: 'Plays piano at her church and keeps a very orderly garden.',
   },
   {

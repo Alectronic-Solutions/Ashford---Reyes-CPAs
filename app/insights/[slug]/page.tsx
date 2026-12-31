@@ -75,7 +75,7 @@ export default function Page({ params }: Props) {
           <div className="grid gap-12 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-7 md:col-start-6">
               <p className="max-w-[40ch] text-statement">{a.summary}</p>
-              <p className="mt-6 max-w-[60ch] border-l-2 border-accent pl-4 text-small">{insightNote}</p>
+              <p className="mt-6 max-w-[60ch] border-t-2 border-accent pt-4 text-small">{insightNote}</p>
               {a.sections.map((section) => (
                 <section key={section.heading} className="mt-14">
                   <h2 className="font-display text-h3">

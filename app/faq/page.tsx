@@ -14,6 +14,7 @@ export default function Page() {
     <>
       <PageHeader
         title="Questions we hear"
+        season={2}
         lede="Straight answers to what Lodi farms, businesses and families ask us most."
         note="Sample content for demonstration. These answers are general and are not advice for your situation."
       />

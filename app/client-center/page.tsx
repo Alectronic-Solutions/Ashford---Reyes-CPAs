@@ -41,6 +41,7 @@ export default function Page() {
     <>
       <PageHeader
         title="Client center"
+        season={0}
         lede="Send documents, sign returns and pay invoices, all in one place."
         note="Example site: the portal and payment buttons are switched off until the firm’s own providers are connected."
       />

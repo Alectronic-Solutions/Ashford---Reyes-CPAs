@@ -19,6 +19,7 @@ export default function Page() {
     <>
       <PageHeader
         title="Who we serve"
+        season={4}
         lede="Three kinds of clients, three different years. We learn yours before we give advice."
       />
       <section aria-label="Client types" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">

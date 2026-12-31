@@ -2,6 +2,7 @@ import { Hero } from '@/components/Hero';
 import { Stories, Testimonials } from '@/components/Proof';
 import { WhatWeDo } from '@/components/WhatWeDo';
 import { WhoWeServe } from '@/components/WhoWeServe';
+import { VineyardYear } from '@/components/VineyardYear';
 import { YearAhead } from '@/components/YearAhead';
 import { Engagement } from '@/components/Engagement';
 import { Team } from '@/components/Team';
@@ -21,6 +22,7 @@ export default function Home() {
   return (
     <>
       <Hero buildToday={localToday()} />
+      <VineyardYear />
       <WhatWeDo />
       <WhoWeServe />
       <Stories stories={stories} />

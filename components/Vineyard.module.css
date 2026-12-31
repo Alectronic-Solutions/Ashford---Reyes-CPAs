@@ -1,0 +1,32 @@
+/* A vineyard you walk down. --p runs 0 to 1 with the scroll; each vine carries its own perspective. */
+.scene { --p: 0; position: relative; overflow: hidden; background: #dfe8e4; contain: strict; }
+.sky, .hill, .ground { position: absolute; left: 0; right: 0; }
+.sky { inset: 0; transition: opacity 900ms ease; opacity: 0; }
+.scene[data-s='0'] .sky0, .scene[data-s='1'] .sky1, .scene[data-s='2'] .sky1, .scene[data-s='3'] .sky3, .scene[data-s='4'] .sky3, .scene[data-s='5'] .sky5 { opacity: 1; }
+.sky0 { background: linear-gradient(#b9c6c6, #e8ece6 46%); }
+.sky1 { background: linear-gradient(#9cc4cf, #eaf0e4 46%); }
+.sky3 { background: linear-gradient(#8fb6c0, #f2e3c4 46%); }
+.sky5 { background: linear-gradient(#a9a7a0, #ecd3b4 46%); }
+.hill { top: 32%; height: 13.2%; width: 100%; }
+.ground { top: 45%; bottom: 0; background: #8d8a5c; }
+.ground::after { content: ''; position: absolute; inset: 0; background: #a5794a; opacity: 0; transition: opacity 900ms ease; }
+.scene[data-s='3'] .ground::after, .scene[data-s='4'] .ground::after { opacity: 0.55; }
+.scene[data-s='5'] .ground::after { opacity: 0.85; }
+.soil { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vine { position: absolute; left: 50%; top: 45%; width: 300px; height: 300px; margin: -300px 0 0 -150px; transform-origin: 50% 100%; will-change: transform;
+  transform: perspective(760px) translate3d(var(--x), 210px, calc(var(--z) + var(--p) * var(--walk))); }
+.vine svg { width: 100%; height: 100%; overflow: visible; }
+.vine use { opacity: 0; transition: opacity 800ms ease; }
+.vine .wood { opacity: 1; }
+.scene[data-s='1'] .bud, .scene[data-s='2'] .leaf, .scene[data-s='3'] .leaf, .scene[data-s='4'] .leaf, .scene[data-s='5'] .fall { opacity: 1; }
+.scene[data-s='2'] .bloom, .scene[data-s='3'] .green, .scene[data-s='4'] .ripe { opacity: 1; }
+
+.track { position: relative; height: 420svh; }
+.stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: flex-start; }
+.stage .scene { position: absolute; inset: 0; }
+.veil { position: absolute; inset: 0 0 auto; height: 46%; background: linear-gradient(#eef1eb 30%, #eef1eb00); opacity: 0.9; }
+.card { position: relative; z-index: 2; }
+@media (max-width: 767px) { .far { display: none; } .vine { transform: perspective(520px) translate3d(calc(var(--x) * 0.72), 165px, calc(var(--z) + var(--p) * var(--walk))); } }
+@media (prefers-reduced-motion: reduce) {
+  .sky, .ground::after, .vine use { transition: none; }
+}

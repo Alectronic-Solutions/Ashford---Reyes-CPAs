@@ -10,3 +10,7 @@
 - Footer credit linking to alectronicsolutions.com
 - Plan first and wait for my approval before building each stage
 - Ask before installing any new npm package
+
+## The vineyard
+
+`components/Vineyard.tsx` draws the rows in CSS 3D. The home page walks it through six seasons on scroll (`VineyardYear`), and pages without a header photo show one season (`PageHeader season={0..5}`). Reduced motion keeps the seasons but not the walk.

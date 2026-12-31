@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Figtree } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Motion } from '@/components/Motion';
 import { DemoChat } from '@/components/DemoChat';
@@ -10,18 +10,23 @@ import { MobileActionBar } from '@/components/MobileActionBar';
 import { withBase } from '@/lib/basePath';
 import { site } from '@/lib/site';
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: '600',
+const fraunces = localFont({
+  src: [
+    { path: './fonts/fraunces.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-fraunces',
   display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 });
 
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const figtree = localFont({
+  src: [
+    { path: './fonts/figtree.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/figtree.woff2', weight: '500', style: 'normal' },
+  ],
   variable: '--font-figtree',
   display: 'swap',
+  adjustFontFallback: 'Arial',
 });
 
 export const metadata: Metadata = {

@@ -80,25 +80,25 @@ export default function Page({ params }: Props) {
               </h2>
             </Rise>
           </RiseGroup>
-          <RiseGroup as="ul" className="mt-10 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-8">
+          <RiseGroup as="ul" className="mt-10 border-t border-ink/30 md:mt-14">
             {forWhom.map((i) => (
               <Rise as="li" key={i.slug}>
-                <Link href={`/industries/${i.slug}`} className="group block h-full overflow-hidden rounded-md bg-bg shadow-rest">
-                  <span className="relative block aspect-[3/2] overflow-hidden">
+                <Link href={`/industries/${i.slug}`} className="group grid items-center gap-5 border-b border-ink/30 py-6 sm:grid-cols-[13rem_1fr] md:gap-10 lg:grid-cols-[16rem_1fr]">
+                  <span className="relative block aspect-[3/2] overflow-hidden rounded-md">
                     <Image
                       src={i.photo.src}
                       alt=""
                       fill
-                      sizes="(min-width: 768px) 30vw, 100vw"
+                      sizes="(min-width: 640px) 16rem, 100vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </span>
-                  <span className="block p-6 md:p-8">
+                  <span className="block">
                     <span className="block font-display text-h3 font-semibold group-hover:text-accent">
                       {i.name}
                     </span>
                     <span className="mt-2 block">{i.blurb}</span>
-                    <span className="mt-6 block font-medium underline decoration-accent decoration-2 underline-offset-8">
+                    <span className="mt-4 block font-medium underline decoration-accent decoration-2 underline-offset-8">
                       {glue(`How we work with ${i.name.toLowerCase()}`)}
                     </span>
                   </span>

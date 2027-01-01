@@ -17,7 +17,7 @@ const topLink =
 /** A thin strip above the header with the details existing clients come looking for. Desktop only. */
 function UtilityBar() {
   return (
-    <aside aria-label="Firm details" className="mx-5 hidden bg-ink text-small text-bg xl:block">
+    <aside aria-label="Firm details" className="hidden bg-ink px-5 text-small text-bg xl:block">
       <div className="mx-auto flex max-w-page items-center justify-between gap-6 px-8 py-1.5">
         <p>
           Serving {contactInfo.area}. {contactInfo.hours}

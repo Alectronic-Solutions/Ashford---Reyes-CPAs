@@ -302,7 +302,7 @@ export function Contact() {
           <p className="mx-auto mt-6 max-w-[38ch] text-statement md:mx-0">
             Your first conversation is free, and we reply within one business day.
           </p>
-          <dl className="mt-10 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          <dl className="mt-10 grid gap-x-8 gap-y-4 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
             <div>
               <dt className="font-medium">Phone</dt>
               <dd>
@@ -319,7 +319,7 @@ export function Contact() {
                 </a>
               </dd>
             </div>
-            <div className="sm:col-span-2">
+            <div className="sm:max-md:col-span-2 xl:col-span-2">
               <dt className="font-medium">Where we meet</dt>
               <dd>
                 {contactInfo.meetings} {contactInfo.hours}

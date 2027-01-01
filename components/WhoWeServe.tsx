@@ -37,7 +37,7 @@ export function WhoWeServe() {
         <ParallaxPhoto
           src="/photos/rows-aerial.jpg"
           alt="Long rows of grapevines seen from the air, split by a line of trees"
-          sizes="100vw"
+          sizes="(orientation: portrait) and (min-width: 768px) 108vh, (orientation: portrait) 78vh, 100vw"
           className="h-[52svh] md:h-[72svh]"
         />
         <RiseGroup>
@@ -77,7 +77,7 @@ export function WhoWeServe() {
             <DepthPhoto
               src="/photos/serve-business.jpg"
               alt="Two shop owners in aprons standing outside their storefront, one holding a Yes We’re Open sign"
-              sizes="(min-width: 768px) 41vw, 100vw"
+              sizes="(min-width: 768px) 76vw, 112vw"
               className="aspect-[4/3] md:aspect-[4/5]"
               imageClassName="object-[47%_50%]"
             />
@@ -122,7 +122,7 @@ export function WhoWeServe() {
                 src="/photos/serve-family.jpg"
                 alt="Family and friends reaching across a wooden dinner table to raise their glasses"
                 fill
-                sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 100vw"
+                sizes="(min-width: 1024px) 40vw, (min-width: 768px) 55vw, 112vw"
                 className="object-cover"
               />
             </div>

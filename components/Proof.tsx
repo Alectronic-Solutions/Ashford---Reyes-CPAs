@@ -45,7 +45,7 @@ export function Stories({
                   src={lead.photo.src}
                   alt={lead.photo.alt}
                   fill
-                  sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 45vw, (min-width: 768px) 75vw, 112vw"
                   className="object-cover"
                 />
               </div>

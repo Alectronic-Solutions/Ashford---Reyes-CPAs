@@ -70,7 +70,7 @@ export function Faq({ variant = 'home' }: { variant?: 'home' | 'page' }) {
                   src="/photos/hero-end.jpg"
                   alt="A W-9 and a 1040 form lying on a desk"
                   fill
-                  sizes="(min-width: 1024px) 40vw, (min-width: 768px) 33vw, 100vw"
+                  sizes="(min-width: 1024px) 70vw, (min-width: 768px) 62vw, 112vw"
                   className="object-cover object-[30%_50%]"
                 />
               </Rise>

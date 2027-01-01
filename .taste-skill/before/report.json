@@ -769,7 +769,7 @@
       "kind": "heading"
      },
      {
-      "text": "Fourth-quarter payroll return, W-2s and 1099-NECs",
+      "text": "Fourth-quarter payroll return, W‑2s and 1099‑NECs",
       "words": 6,
       "chars": 49,
       "lines": 2,
@@ -2240,7 +2240,7 @@
       "kind": "heading"
      },
      {
-      "text": "Fourth-quarter payroll return, W-2s and 1099-NECs",
+      "text": "Fourth-quarter payroll return, W‑2s and 1099‑NECs",
       "words": 6,
       "chars": 49,
       "lines": 4,
@@ -3827,7 +3827,7 @@
       "kind": "statement"
      },
      {
-      "text": "Fourth-quarter payroll return, W-2s and 1099-NECs",
+      "text": "Fourth-quarter payroll return, W‑2s and 1099‑NECs",
       "words": 6,
       "chars": 49,
       "lines": 2,
@@ -4691,7 +4691,7 @@
    "level": "FAIL",
    "id": "headline-lines",
    "width": 768,
-   "message": "2 headline(s) wrap past two lines at 768px: \"Fourth-quarter payroll return, W-2s and 1099-NEC\" → 4 lines (6 words, 28px); \"How an engagement works\" → 3 lines (4 words, 38.4px)",
+   "message": "2 headline(s) wrap past two lines at 768px: \"Fourth-quarter payroll return, W‑2s and 1099-NEC\" → 4 lines (6 words, 28px); \"How an engagement works\" → 3 lines (4 words, 38.4px)",
    "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 32px or less."
   },
   {

@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 import './reveal.css';
 import './lines.css';
+import './scroll.css';
 import { Motion } from '@/components/Motion';
 import { DemoChat } from '@/components/DemoChat';
 import { Navbar } from '@/components/Navbar';

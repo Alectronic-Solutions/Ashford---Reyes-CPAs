@@ -6,7 +6,7 @@ import { Vineyard, photoAt } from './Vineyard';
 import css from './Vineyard.module.css';
 
 const seasons = [
-  { name: 'Pruning', when: 'January to March', vines: 'The vines are bare and cut back.', books: 'W-2s and 1099s go out by January 31. A farm that skipped its estimated payment can file and pay by March 1 instead.' },
+  { name: 'Pruning', when: 'January to March', vines: 'The vines are bare and cut back.', books: 'W‑2s and 1099s go out by January 31. A farm that skipped its estimated payment can file and pay by March 1 instead.' },
   { name: 'Bud break', when: 'March and April', vines: 'The first leaves open.', books: 'Personal returns are due April 15, along with the first estimated payment.' },
   { name: 'Bloom', when: 'May and June', vines: 'Small pale flowers set the size of the crop.', books: 'The second estimated payment is due June 15. We base it on the year you are having.' },
   { name: 'Veraison', when: 'July', vines: 'Green grapes start turning purple.', books: 'The quiet month. We look at the first half of your year while there is still time to change the second.' },

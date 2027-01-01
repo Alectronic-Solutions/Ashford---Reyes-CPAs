@@ -82,7 +82,7 @@ export const services: Service[] = glue([
       },
       {
         name: 'Payroll',
-        text: 'Pay runs, quarterly payroll returns, W-2s and 1099s, including seasonal and farm labor that comes and goes with harvest.',
+        text: 'Pay runs, quarterly payroll returns, W‑2s and 1099s, including seasonal and farm labor that comes and goes with harvest.',
       },
       {
         name: 'Sales and use tax',

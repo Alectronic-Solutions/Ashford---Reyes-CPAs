@@ -70,14 +70,14 @@ const rules: Rule[] = glue([
     day: 31,
     for: {
       farm: {
-        label: 'Farm payroll return, W-2s and 1099-NECs',
+        label: 'Farm payroll return, W‑2s and 1099‑NECs',
         handles:
-          'We prepare the annual farm payroll return, the W-2s for your crew and the 1099-NECs for contractors, and file them with the IRS and the Social Security Administration.',
+          'We prepare the annual farm payroll return, the W‑2s for your crew and the 1099‑NECs for contractors, and file them with the IRS and the Social Security Administration.',
       },
       business: {
-        label: 'Fourth-quarter payroll return, W-2s and 1099-NECs',
+        label: 'Fourth-quarter payroll return, W‑2s and 1099‑NECs',
         handles:
-          'We close out the quarter’s payroll return, prepare W-2s and 1099-NECs from your books and file them, so your people and contractors get theirs on time.',
+          'We close out the quarter’s payroll return, prepare W‑2s and 1099‑NECs from your books and file them, so your people and contractors get theirs on time.',
       },
       family: {
         label: 'W-2 for a household employee',
@@ -326,7 +326,7 @@ export const monthNotes: Record<Audience, string[]> = glue({
     'Year end. We settle what lands in this year and what waits for the next.',
   ],
   business: [
-    'W-2s and 1099s go out. We close the year’s books and file the fourth-quarter payroll return.',
+    'W‑2s and 1099s go out. We close the year’s books and file the fourth-quarter payroll return.',
     'Books closed, returns started. Each owner gets a checklist for their personal return.',
     'Partnership and S corporation returns are due. We file them or extend them to September.',
     'Owner returns and the first estimate. We also file the first-quarter payroll return.',

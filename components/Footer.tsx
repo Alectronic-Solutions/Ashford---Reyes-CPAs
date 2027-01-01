@@ -73,7 +73,7 @@ export function Footer() {
               <div>
                 <dt className="sr-only">Email</dt>
                 <dd>
-                  <a href={contactInfo.emailHref} className={`break-all ${plainLink}`}>
+                  <a href={contactInfo.emailHref} className={`[overflow-wrap:anywhere] ${plainLink}`}>
                     {contactInfo.email}
                   </a>
                 </dd>

@@ -314,7 +314,7 @@ export function Contact() {
             <div>
               <dt className="font-medium">Email</dt>
               <dd>
-                <a href={contactInfo.emailHref} className={`${contactLink} break-all`}>
+                <a href={contactInfo.emailHref} className={`${contactLink} break-all md:max-lg:text-small md:max-lg:tracking-tight`}>
                   {contactInfo.email}
                 </a>
               </dd>

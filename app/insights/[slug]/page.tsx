@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import { pageMetadata } from '@/lib/metadata';
 import { formatDate, insight, insightNote, insights } from '@/lib/insights';
@@ -6,6 +7,7 @@ import { site } from '@/lib/site';
 import { PersonCard } from '@/components/PersonCard';
 import { InsightCards } from '@/components/InsightList';
 import { Rise, RiseGroup } from '@/components/Reveal';
+import { FarmTest } from '@/components/FarmTest';
 import { DepthPhoto } from '@/components/Depth';
 
 type Props = { params: { slug: string } };
@@ -77,7 +79,8 @@ export default function Page({ params }: Props) {
               <p className="max-w-[40ch] text-statement">{a.summary}</p>
               <p className="mt-6 max-w-[60ch] border-t-2 border-accent pt-4 text-small">{insightNote}</p>
               {a.sections.map((section) => (
-                <section key={section.heading} className="mt-14">
+                <Fragment key={section.heading}>
+                <section className="mt-14">
                   <h2 className="font-display text-h3">
                     {section.heading}
                   </h2>
@@ -87,6 +90,8 @@ export default function Page({ params }: Props) {
                     </p>
                   ))}
                 </section>
+                {section.heading === 'The farmer rule' && <FarmTest />}
+                </Fragment>
               ))}
             </div>
             <aside aria-label="About the author" className="md:col-span-4 md:col-start-1 md:row-start-1">

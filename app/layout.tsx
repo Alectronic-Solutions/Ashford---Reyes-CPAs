@@ -3,12 +3,12 @@ import localFont from 'next/font/local';
 import './globals.css';
 import { Motion } from '@/components/Motion';
 import { DemoChat } from '@/components/DemoChat';
-import { DemoNotice } from '@/components/DemoNotice';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { MobileActionBar } from '@/components/MobileActionBar';
 import { withBase } from '@/lib/basePath';
 import { site } from '@/lib/site';
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
 
 const fraunces = localFont({
   src: [
@@ -64,7 +64,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${figtree.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${figtree.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
+      </head>
       <body>
         <noscript>
           <style>{'[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}'}</style>
@@ -75,8 +78,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <SampleBar />
         <Motion>
-          <DemoNotice />
           <Navbar />
           <main id="main" tabIndex={-1} className="outline-none focus-visible:shadow-none">{children}</main>
           <Footer />

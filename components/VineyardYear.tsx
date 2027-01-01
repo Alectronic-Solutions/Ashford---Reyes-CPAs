@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { SceneHandle } from './SceneFrames';
-import { SHOTS, Vineyard, midSeason } from './Vineyard';
+import type { PhotoHandle } from './PhotoScene';
+import { Vineyard, photoAt } from './Vineyard';
 import css from './Vineyard.module.css';
 
 const seasons = [
@@ -17,7 +17,7 @@ const seasons = [
 /** Walk one row through a whole year. Each stretch of scrolling is a season in the vines and on the books. */
 export function VineyardYear() {
   const track = useRef<HTMLDivElement>(null);
-  const scene = useRef<SceneHandle>(null);
+  const scene = useRef<PhotoHandle>(null);
   const [season, setSeason] = useState(0);
 
   useEffect(() => {
@@ -32,7 +32,8 @@ export function VineyardYear() {
       const now = Math.min(5, Math.floor(p * 6));
       setSeason(now);
       // With reduced motion the seasons still change, but nobody walks.
-      scene.current?.to(still.matches ? midSeason(now) : p * (SHOTS - 1));
+      if (still.matches) scene.current?.to(now, now / 6, true);
+      else scene.current?.to(photoAt(p), p);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -59,7 +60,7 @@ export function VineyardYear() {
     <section aria-labelledby="walk-title">
       <div ref={track} className={css.track}>
         <div className={css.stage}>
-          <Vineyard handle={scene} />
+          <Vineyard handle={scene} lazy />
           <div className={css.veil} />
           <div className={`${css.card} mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-between px-5 pb-24 pt-24 md:px-8 md:pb-10 md:pt-28`}>
             <h2 id="walk-title" className="max-w-[12ch] text-h2 text-ink md:max-w-none">Walk a year in the vines</h2>

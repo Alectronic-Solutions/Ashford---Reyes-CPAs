@@ -220,7 +220,11 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label="Menu"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => {
+                // The bar above the header may still be showing, so the menu starts at the header's real bottom edge.
+                document.documentElement.style.setProperty('--menu-top', `${headerRef.current?.getBoundingClientRect().bottom ?? 0}px`);
+                setOpen((v) => !v);
+              }}
               className="-mr-2 flex h-12 w-12 items-center justify-center xl:hidden"
             >
               <span aria-hidden="true" className="relative block h-3.5 w-6">
@@ -246,7 +250,7 @@ export function Navbar() {
             <motion.nav
               id="mobile-menu"
               aria-label="Site menu"
-              className="fixed inset-x-0 bottom-0 top-[var(--header-h)] overflow-y-auto rounded-b-3xl bg-bg px-5 pb-10 pt-6 md:px-8 xl:hidden"
+              className="fixed inset-x-0 bottom-0 top-[var(--menu-top,var(--header-h))] overflow-y-auto rounded-b-3xl bg-bg px-5 pb-10 pt-6 md:px-8 xl:hidden"
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}

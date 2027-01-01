@@ -4,6 +4,7 @@ import { Rise, RiseGroup } from './Reveal';
 import { ParallaxPhoto } from './ParallaxPhoto';
 import { textLink } from './Button';
 import { DepthPhoto } from './Depth';
+import css from './alive.module.css';
 
 const subhead = 'font-display text-h2 font-semibold';
 
@@ -16,7 +17,7 @@ const businessNeeds = [
 
 export function WhoWeServe() {
   return (
-    <section id="who-we-serve" aria-labelledby="serve-title" className="mx-auto max-w-page scroll-mt-24 pb-24 md:pb-40">
+    <section id="who-we-serve" aria-labelledby="serve-title" className="mx-auto max-w-page scroll-mt-24 pb-24 md:pb-28">
       <RiseGroup>
         <div className="grid gap-8 px-5 text-center md:grid-cols-12 md:gap-8 md:px-8 md:text-left">
           <Rise className="md:col-span-5" mask>
@@ -41,7 +42,7 @@ export function WhoWeServe() {
           className="h-[52svh] md:h-[72svh]"
         />
         <RiseGroup>
-          <div className="relative -mt-20 rounded-3xl bg-delta p-6 text-center text-bg shadow-lift md:-mt-48 md:text-left md:ml-[8.3333%] md:w-7/12 md:p-12">
+          <div className="relative -mt-20 rounded-lg bg-delta p-6 text-center text-bg shadow-lift md:-mt-48 md:text-left md:ml-[8.3333%] md:w-7/12 md:p-12">
             <Rise>
               <h3 className={subhead}>Farms and wineries</h3>
             </Rise>
@@ -72,7 +73,7 @@ export function WhoWeServe() {
 
       {/* Small businesses: copy and a plain list on one side, a tall photograph on the other. */}
       <RiseGroup>
-        <div className="mt-20 grid gap-10 px-5 md:mt-40 md:grid-cols-12 md:items-center md:gap-8 md:px-8">
+        <div className="mt-20 grid gap-10 px-5 md:mt-28 md:grid-cols-12 md:items-center md:gap-8 md:px-8">
           <Rise className="md:order-2 md:col-span-5 md:col-start-7">
             <DepthPhoto
               src="/photos/serve-business.jpg"
@@ -96,8 +97,8 @@ export function WhoWeServe() {
             <Rise>
               <ul className="mx-auto mt-8 grid w-fit max-w-[48ch] gap-3 text-left md:mx-0 md:w-auto">
                 {businessNeeds.map((need) => (
-                  <li key={need} className="flex items-baseline gap-4 font-medium">
-                    <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 translate-y-[-1px] rounded-full bg-accent" />
+                  <li key={need} className={`${css.item} flex items-start gap-3 font-medium`}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className={css.tick}><path pathLength="1" d="M4 13.5c1.8 1.4 3.2 3.3 4.2 5.4C10.6 12.600 14.600 7.200 20.500 3.500" /></svg>
                     {need}
                   </li>
                 ))}
@@ -114,10 +115,10 @@ export function WhoWeServe() {
 
       {/* Families: a smaller, quieter row, since a household does not need a campaign. */}
       <RiseGroup>
-        <div className="mx-5 mt-20 md:mx-8 md:mt-40">
-          <Rise className="rounded-3xl bg-surface p-6 shadow-rest md:p-10">
+        <div className="mx-5 mt-20 md:mx-8 md:mt-28">
+          <Rise className="rounded-lg bg-surface p-6 shadow-rest md:p-10">
            <div className="mx-auto grid max-w-[76rem] items-center gap-6 md:grid-cols-12 md:gap-10">
-            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl md:col-span-4 lg:col-span-3">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-md md:col-span-4 lg:col-span-3">
               <Image
                 src="/photos/serve-family.jpg"
                 alt="Family and friends reaching across a wooden dinner table to raise their glasses"

@@ -17,7 +17,7 @@ export default function Page() {
         lede="The photographers and filmmakers whose work appears on this site, all through Pexels."
         note="Team portraits show sample people, not real staff."
       />
-      <section aria-label="Credits" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <section aria-label="Credits" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <ul className="grid gap-x-8 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
           {credits.map((c) => (
             <li key={c.what} className="border-t border-ink/25 pt-5">

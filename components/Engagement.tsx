@@ -73,7 +73,7 @@ function Sheet({
       style={{ top: `calc(var(--header-h) + 2rem + ${index * 1.75}rem)` }}
     >
       <motion.div
-        className={`grid origin-top gap-6 rounded-3xl p-6 text-center shadow-lift md:min-h-[22rem] md:gap-8 md:p-12 md:text-left lg:grid-cols-12 ${tones[index]}`}
+        className={`grid origin-top gap-6 rounded-lg p-6 text-center shadow-lift md:min-h-[22rem] md:gap-8 md:p-12 md:text-left lg:grid-cols-12 ${tones[index]}`}
         style={depth ? { scale, rotateX } : undefined}
       >
         <Title className="text-h2 lg:col-span-5">{step.title}</Title>
@@ -103,7 +103,7 @@ export function Engagement({ variant = 'home' }: { variant?: 'home' | 'page' }) 
       id="how-it-works"
       aria-labelledby={home ? 'engagement-title' : undefined}
       aria-label={home ? undefined : 'The five steps'}
-      className={`mx-auto max-w-page scroll-mt-24 px-5 pb-24 md:px-8 md:pb-40 ${home ? 'pt-24 md:pt-40' : ''}`}
+      className={`mx-auto max-w-page scroll-mt-24 px-5 pb-24 md:px-8 md:pb-28 ${home ? 'pt-24 md:pt-28' : ''}`}
     >
       {home && (
         <RiseGroup>

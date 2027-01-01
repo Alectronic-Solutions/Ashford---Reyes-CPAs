@@ -66,7 +66,7 @@ export default function Page() {
           ))}
         </RiseGroup>
       </section>
-      <section aria-labelledby="help-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <section aria-labelledby="help-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <div className="grid gap-8 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-5">
             <Rise mask>

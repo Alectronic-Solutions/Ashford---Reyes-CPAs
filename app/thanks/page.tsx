@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 // FormSubmit sends visitors here once a message is delivered. Unused while site.formsLive is false.
 export default function Page() {
   return (
-    <section className="mx-auto max-w-page px-5 pb-24 pt-16 text-center md:px-8 md:pb-40 md:pt-28 md:text-left">
+    <section className="mx-auto max-w-page px-5 pb-24 pt-16 text-center md:px-8 md:pb-28 md:pt-28 md:text-left">
       <h1 className="mx-auto max-w-[14ch] text-display md:mx-0">Thank you. It is on its way.</h1>
       <div className="mt-8 grid md:mt-12 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-7 md:col-start-6">

@@ -66,7 +66,7 @@ export default function Page() {
         photo={{ src: '/photos/meeting-advisor.jpg', alt: 'An advisor walking a client through printed figures across a wooden desk' }}
       />
 
-      <section aria-labelledby="why-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <section aria-labelledby="why-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-5">
             <Rise mask>
@@ -86,7 +86,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section aria-labelledby="roles-title" className="slab bg-ink px-5 py-24 text-bg md:px-8 md:py-40">
+      <section aria-labelledby="roles-title" className="slab bg-ink px-5 py-24 text-bg md:px-8 md:py-28">
         <div className="mx-auto max-w-[90rem]">
           <RiseGroup>
             <Rise mask>

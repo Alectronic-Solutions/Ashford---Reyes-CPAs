@@ -71,7 +71,7 @@ export default function Page({ params }: Props) {
           />
         </header>
 
-        <div className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+        <div className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
           <div className="grid gap-12 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-7 md:col-start-6">
               <p className="max-w-[40ch] text-statement">{a.summary}</p>
@@ -99,7 +99,7 @@ export default function Page({ params }: Props) {
       </article>
 
       {more.length > 0 && (
-        <section aria-labelledby="more-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+        <section aria-labelledby="more-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
           <h2 id="more-title" className="mb-10 text-h3">
             More insights
           </h2>

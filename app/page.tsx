@@ -29,11 +29,11 @@ export default function Home() {
       <YearAhead />
       <Engagement />
       <Testimonials quotes={testimonials} />
-      <div className="pt-24 md:pt-40">
+      <div className="pt-24 md:pt-28">
         <Team />
       </div>
       <InsightsTeaser items={insights.slice(0, 3)} />
-      <div className="pt-24 md:pt-40">
+      <div className="pt-24 md:pt-28">
         <Faq />
       </div>
       <Contact />

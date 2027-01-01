@@ -76,12 +76,12 @@
   select,
   textarea,
   button {
-    @apply rounded-xl;
+    @apply rounded-md;
   }
 
   dialog,
   video {
-    @apply rounded-2xl;
+    @apply rounded-md;
   }
 
   ::selection {
@@ -97,12 +97,11 @@
 }
 
 /*
-  A full-width band set in from the screen edge as a rounded slab, so no section meets the viewport
-  with a square corner. Adjacent slabs share one gap, because vertical margins collapse.
+  A full-width field of colour, edge to edge, so each chapter of the page turns like a page.
 */
 @layer components {
   .slab {
-    @apply mx-3 my-3 rounded-3xl shadow-rest md:mx-5 md:my-5 md:rounded-[2rem];
+    @apply w-full;
   }
 }
 

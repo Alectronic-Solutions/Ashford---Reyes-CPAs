@@ -22,7 +22,7 @@ export function LegalPage({
         lede={lede}
         note={`Sample text for demonstration, last updated ${updated}. Have an attorney review it before launch.`}
       />
-      <div className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <div className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <div className="grid md:grid-cols-12 md:gap-8">
           <div className="md:col-span-7 md:col-start-6">
             {glue(sections).map((section) => (

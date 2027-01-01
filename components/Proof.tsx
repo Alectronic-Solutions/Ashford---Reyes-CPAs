@@ -4,6 +4,7 @@ import { Rise, RiseGroup } from './Reveal';
 import { CountUp, Tilt } from './Depth';
 import { sampleNote, type Story, type Testimonial } from '@/lib/proof';
 import { industry } from '@/lib/industries';
+import css from './alive.module.css';
 
 /** Before, what we did, and the result. The first story is set large; the rest sit beside it. */
 export function Stories({
@@ -21,7 +22,7 @@ export function Stories({
   const [lead, ...rest] = stories;
 
   return (
-    <section aria-labelledby="stories-title" className="slab bg-accent px-5 py-24 text-bg md:px-8 md:py-40">
+    <section aria-labelledby="stories-title" className="slab bg-accent px-5 py-24 text-bg md:px-8 md:py-28">
       <div className="mx-auto max-w-[90rem]">
         <RiseGroup>
           <div className="grid gap-8 text-center md:grid-cols-12 md:gap-8 md:text-left">
@@ -39,7 +40,7 @@ export function Stories({
 
         <RiseGroup className="mt-12 grid gap-12 md:mt-20 md:gap-8 lg:grid-cols-12">
           <Tilt max={4} className={rest.length ? 'lg:col-span-7' : 'lg:col-span-12'}>
-            <Rise className="grid h-full overflow-hidden rounded-3xl bg-bg text-ink shadow-lift md:grid-cols-2">
+            <Rise className="grid h-full overflow-hidden rounded-lg bg-bg text-ink shadow-lift md:grid-cols-2">
               <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[32rem]">
                 <Image
                   src={lead.photo.src}
@@ -73,7 +74,7 @@ export function Stories({
             <div className="grid gap-12 md:grid-cols-2 md:gap-8 lg:col-span-5 lg:grid-cols-1">
               {rest.map((s) => (
                 <Tilt key={s.title} max={5}>
-                  <Rise className="flex h-full flex-col items-center rounded-3xl bg-ink p-6 text-center text-bg shadow-lift md:items-stretch md:p-8 md:text-left">
+                  <Rise className="flex h-full flex-col items-center rounded-lg bg-ink p-6 text-center text-bg shadow-lift md:items-stretch md:p-8 md:text-left">
                     <CountUp value={s.result} className="block font-display text-h2 font-semibold" />
                     <p className="mt-2 max-w-[30ch] font-medium">{s.resultLabel}</p>
                     <h3 className="mt-6 text-h3">{s.title}</h3>
@@ -102,7 +103,7 @@ export function Stories({
 export function Testimonials({ quotes }: { quotes: Testimonial[] }) {
   const [lead, ...rest] = quotes;
   return (
-    <section aria-labelledby="quotes-title" className="slab bg-ink px-5 py-24 text-bg md:px-8 md:py-40">
+    <section aria-labelledby="quotes-title" className="slab bg-ink px-5 py-24 text-bg md:px-8 md:py-28">
       <div className="mx-auto max-w-[90rem]">
         <RiseGroup>
           <div className="grid gap-8 text-center md:grid-cols-12 md:gap-8 md:text-left">
@@ -128,21 +129,25 @@ export function Testimonials({ quotes }: { quotes: Testimonial[] }) {
           </div>
         </RiseGroup>
         {rest.length > 0 && (
-          <RiseGroup as="ul" className="mt-16 grid gap-4 md:mt-24 md:grid-cols-3 md:gap-8">
+          <ul className="mt-16 md:mt-24">
             {rest.map((t) => (
-              <Tilt as="li" key={t.name} max={5}>
-                <figure className="flex h-full flex-col items-center rounded-2xl bg-bg/10 p-6 text-center shadow-rest md:items-stretch md:p-8 md:text-left">
-                  <blockquote className="max-w-[40ch]">
-                    <p>“{t.quote}”</p>
-                  </blockquote>
-                  <figcaption className="mt-auto pt-6">
+              <li key={t.name} className={`${css.item} relative py-7 md:py-9`}>
+                <span aria-hidden="true" className={css.rule} />
+                <figure className="flex flex-col-reverse gap-4 text-center md:grid md:grid-cols-12 md:gap-8 md:text-left">
+                  <figcaption className="md:col-span-5">
                     <span className="block font-medium">{t.name}</span>
                     <span className="block text-small">{t.role} (sample quote)</span>
                   </figcaption>
+                  <blockquote className="mx-auto max-w-[52ch] md:col-span-7 md:mx-0">
+                    <p>“{t.quote}”</p>
+                  </blockquote>
                 </figure>
-              </Tilt>
+              </li>
             ))}
-          </RiseGroup>
+            <li aria-hidden="true" className={css.item}>
+              <span className={css.total} />
+            </li>
+          </ul>
         )}
       </div>
     </section>

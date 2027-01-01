@@ -64,7 +64,7 @@ export function VineyardYear() {
           <div className={css.veil} />
           <div className={`${css.card} mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-between px-5 pb-24 pt-24 md:px-8 md:pb-10 md:pt-28`}>
             <h2 id="walk-title" className="max-w-[12ch] text-h2 text-ink md:max-w-none">Walk a year in the vines</h2>
-            <div className="max-w-[34rem] rounded-2xl bg-bg p-5 text-ink shadow-rest md:p-7">
+            <div className="max-w-[34rem] rounded-md bg-bg p-5 text-ink shadow-rest md:p-7">
               <p className="text-small font-medium text-accent">{now.when}</p>
               <h3 className="mt-1 text-h3">{now.name}</h3>
               <p className="mt-2 min-h-[8.5rem] text-body sm:min-h-[7rem]">{now.vines} {now.books}</p>

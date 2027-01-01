@@ -22,7 +22,7 @@ export default function Page() {
         season={4}
         lede="Three kinds of clients, three different years. We learn yours before we give advice."
       />
-      <section aria-label="Client types" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <section aria-label="Client types" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <RiseGroup as="ul" className="grid gap-16 md:gap-24">
           {industries.map((i, n) => (
             <Rise as="li" key={i.slug} className="grid gap-8 md:grid-cols-12 md:items-center md:gap-8">

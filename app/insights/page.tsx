@@ -18,7 +18,7 @@ export default function Page() {
         note={insightNote}
         season={5}
       />
-      <section aria-label="Articles" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <section aria-label="Articles" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <InsightCards items={insights} heading="h2" />
       </section>
     </>

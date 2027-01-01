@@ -46,7 +46,7 @@ export function Footer() {
       </div>
 
       <div className="mx-auto max-w-[90rem] px-5 md:px-8">
-        <div className="grid gap-12 rounded-3xl bg-bg/[0.06] p-6 md:p-10 lg:grid-cols-12 lg:gap-8">
+        <div className="grid gap-12 rounded-lg bg-bg/[0.06] p-6 md:p-10 lg:grid-cols-12 lg:gap-8">
           {/* The firm, where it works, and how to reach it. */}
           <div className="text-center md:text-left lg:col-span-4">
             <Link href="/" className="inline-block">
@@ -101,7 +101,7 @@ export function Footer() {
             </div>
             <div className="grid gap-2 md:hidden">
               {columns.map((c) => (
-                <details key={c.title} className="group rounded-2xl bg-bg/[0.06]">
+                <details key={c.title} className="group rounded-md bg-bg/[0.06]">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-center gap-3 px-4 font-medium [&::-webkit-details-marker]:hidden">
                     {c.title}
                     <svg

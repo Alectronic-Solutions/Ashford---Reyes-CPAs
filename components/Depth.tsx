@@ -68,7 +68,7 @@ export function Tilt({
       onPointerLeave={onLeave}
     >
       <motion.div
-        className={`h-full rounded-2xl transition-shadow duration-300 [transform-style:preserve-3d] ${lifted ? 'shadow-lift' : ''}`}
+        className={`h-full rounded-md transition-shadow duration-300 [transform-style:preserve-3d] ${lifted ? 'shadow-lift' : ''}`}
         style={pointer ? { rotateX: rx, rotateY: ry, z } : undefined}
       >
         {children}
@@ -77,7 +77,7 @@ export function Tilt({
   );
 }
 
-/** A photograph that starts tipped back like a field seen from the road and stands up as it scrolls in. */
+/** A photograph that wipes open and settles to full size as it scrolls in. */
 export function DepthPhoto({
   src,
   alt,
@@ -96,18 +96,17 @@ export function DepthPhoto({
   const ref = useRef<HTMLDivElement>(null);
   const { scroll } = useDepth();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [22, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.88, 1]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
   const reduced = useReducedMotion();
   // Watched on the wrapper, not the picture: a picture clipped to nothing never counts as in view.
   const inView = useInView(ref, { once: true, amount: 0.15 });
   const open = reduced || priority || inView;
 
   return (
-    <div ref={ref} className={`[perspective:1400px] ${className ?? ''}`}>
+    <div ref={ref} className={className}>
       <motion.div
-        className="relative h-full w-full origin-bottom overflow-hidden rounded-2xl shadow-rest"
-        style={scroll ? { rotateX, scale } : undefined}
+        className="relative h-full w-full origin-bottom overflow-hidden rounded-md shadow-rest"
+        style={scroll ? { scale } : undefined}
         // The picture also wipes open from the bottom the first time it scrolls in, on every screen size.
         initial={reduced || priority ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
         animate={{ clipPath: open ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)' }}

@@ -30,7 +30,7 @@ export function VineBand({ season }: { season: number }) {
   }, [season]);
   return (
     <div ref={box} className="mt-14 md:mt-20">
-      <Vineyard handle={scene} first={season} className="h-[44svh] rounded-2xl md:h-[58svh]" />
+      <Vineyard handle={scene} first={season} className="h-[44svh] rounded-md md:h-[58svh]" />
     </div>
   );
 }

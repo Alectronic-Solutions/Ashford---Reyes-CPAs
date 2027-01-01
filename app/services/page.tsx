@@ -23,7 +23,7 @@ export default function Page() {
         lede="Four kinds of work, one team that knows your books. Most clients use two or three of them together."
         photo={{ src: '/photos/rows-aerial.jpg', alt: 'Long rows of grapevines seen from the air, split by a line of trees' }}
       />
-      <section aria-label="All services" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <section aria-label="All services" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <RiseGroup as="ul" className="grid gap-20 md:gap-32">
           {services.map((s) => (
             <Rise
@@ -32,7 +32,7 @@ export default function Page() {
               className="grid gap-6 md:grid-cols-12 md:items-center md:gap-8"
             >
               <Tilt max={5} className="md:col-span-5">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-rest">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-md shadow-rest">
                   <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
                 </div>
               </Tilt>

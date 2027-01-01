@@ -34,12 +34,12 @@ export default function Page({ params }: Props) {
 
   return (
     <>
-      <article className="mx-auto max-w-page px-5 pb-24 pt-16 md:px-8 md:pb-40 md:pt-28">
+      <article className="mx-auto max-w-page px-5 pb-24 pt-16 md:px-8 md:pb-28 md:pt-28">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-5">
             <Rise>
               <Tilt max={6}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface shadow-rest">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-surface shadow-rest">
                   <Image
                     src={p.src}
                     alt={p.alt}
@@ -111,7 +111,7 @@ export default function Page({ params }: Props) {
             {others.map((o) => (
               <li key={o.slug}>
                 <Tilt max={7}>
-                  <Link href={`/team/${o.slug}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/5] overflow-hidden rounded-2xl shadow-rest">
+                  <Link href={`/team/${o.slug}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/5] overflow-hidden rounded-md shadow-rest">
                     <Image src={o.src} alt="" fill sizes="(min-width: 768px) 23vw, 50vw" className={`object-cover ${o.focus ?? ''}`} />
                   </Link>
                 </Tilt>

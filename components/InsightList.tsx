@@ -30,7 +30,7 @@ export function InsightCards({ items, heading: Title = 'h3' }: { items: Insight[
                 href={`/insights/${a.slug}`}
                 tabIndex={-1}
                 aria-hidden="true"
-                className={`relative block overflow-hidden rounded-2xl bg-surface shadow-rest ${lead ? 'aspect-[3/2]' : 'aspect-[3/2] sm:aspect-square md:aspect-[3/2] lg:aspect-square'}`}
+                className={`relative block overflow-hidden rounded-md bg-surface shadow-rest ${lead ? 'aspect-[3/2]' : 'aspect-[3/2] sm:aspect-square md:aspect-[3/2] lg:aspect-square'}`}
               >
                 <Image
                   src={a.photo.src}
@@ -67,7 +67,7 @@ export function InsightCards({ items, heading: Title = 'h3' }: { items: Insight[
 /** The home page's look at the latest three articles, on a step of tone. */
 export function InsightsTeaser({ items }: { items: Insight[] }) {
   return (
-    <section id="insights" aria-labelledby="insights-title" className="slab scroll-mt-24 bg-surface px-5 py-24 md:px-8 md:py-40">
+    <section id="insights" aria-labelledby="insights-title" className="slab scroll-mt-24 bg-surface px-5 py-24 md:px-8 md:py-28">
       <div className="mx-auto max-w-[90rem]">
         <RiseGroup>
           <div className="mb-12 grid gap-8 text-center md:mb-20 md:grid-cols-12 md:gap-8 md:text-left">

@@ -44,7 +44,7 @@ export default function Page({ params }: Props) {
     <>
       <PageHeader title={s.name} lede={s.lede} photo={s.photo} />
 
-      <section aria-labelledby="included-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <section aria-labelledby="included-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-5">
             <div className="md:sticky md:top-28">
@@ -83,7 +83,7 @@ export default function Page({ params }: Props) {
           <RiseGroup as="ul" className="mt-10 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-8">
             {forWhom.map((i) => (
               <Rise as="li" key={i.slug}>
-                <Link href={`/industries/${i.slug}`} className="group block h-full overflow-hidden rounded-2xl bg-bg shadow-rest">
+                <Link href={`/industries/${i.slug}`} className="group block h-full overflow-hidden rounded-md bg-bg shadow-rest">
                   <span className="relative block aspect-[3/2] overflow-hidden">
                     <Image
                       src={i.photo.src}
@@ -109,7 +109,7 @@ export default function Page({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="questions-title" className="mx-auto max-w-page px-5 py-24 md:px-8 md:py-40">
+      <section aria-labelledby="questions-title" className="mx-auto max-w-page px-5 py-24 md:px-8 md:py-28">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-5">
             <Rise mask>

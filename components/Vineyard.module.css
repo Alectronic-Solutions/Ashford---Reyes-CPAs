@@ -1,0 +1,8 @@
+/* The pictures fill whatever box they are put in. */
+.scene { background: #cdd6cf; }
+
+.track { position: relative; height: 420svh; }
+.stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: flex-start; }
+.stage .scene { position: absolute; inset: 0; }
+.veil { position: absolute; inset: 0 0 auto; height: 46%; background: linear-gradient(#eef1eb 30%, #eef1eb00); opacity: 0.9; }
+.card { position: relative; z-index: 2; }

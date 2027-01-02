@@ -14,6 +14,7 @@ export default function Page() {
     <>
       <PageHeader
         title="The team"
+        season={3}
         lede="The people you will actually talk to, each with a specialty you can ask for by name."
         note="Sample team for demonstration. These names, titles and portraits are placeholders, not real staff."
       />

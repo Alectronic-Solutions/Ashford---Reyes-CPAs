@@ -22,12 +22,12 @@ The firm's work follows the crop calendar. Tax, bookkeeping and planning are sch
 
 - Services: tax (federal and California returns, quarterly estimates), bookkeeping (monthly books, payroll, sales tax, reconciliations, QuickBooks), advisory (entity choice, financing, tasting rooms and second locations, seasonal budgeting), and estate and succession planning (alongside the client's attorney).
 - Audience context: Lodi and the Central Valley, agricultural and wine economy.
-- Site is a static export deployed to Cloudflare Pages. Contact forms go through FormSubmit.
+- Site is a static export deployed to Cloudflare Pages. Forms end in the thank-you window and send nothing.
 
 ## Capabilities and Constraints
 
 - Stack: Next.js 14 App Router, TypeScript, Tailwind CSS, Framer Motion, static export (no server runtime).
-- Forms use FormSubmit. Images use next/image only. Photography and video come from Pexels.
+- Forms end in the thank-you window. Images use next/image only. Photography and video come from Pexels.
 - Mobile parallax is disabled under 768px via useMediaQuery.
 - Footer must credit and link to alectronicsolutions.com.
 - Copy and code comments contain no em dashes.

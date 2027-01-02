@@ -6,9 +6,9 @@ import { Rise, RiseGroup } from './Reveal';
 import { buttonClass } from './Button';
 import { AreaMap } from './AreaMap';
 import { useDepth } from './Depth';
-import { contactInfo, site } from '@/lib/site';
+import { contactInfo } from '@/lib/site';
 import { services } from '@/lib/services';
-import { ExampleNotice, type ExampleNoticeHandle } from './ExampleNotice';
+import { sayThanks } from './ThankYou';
 
 const clientTypes = ['Farm or winery', 'Small business', 'Family', 'Something else'];
 const needOptions = [...services.map((s) => s.name), 'Not sure yet'];
@@ -20,7 +20,7 @@ const stepNames = ['Who you are', 'What you need', 'When and how', 'Your details
 type Errors = Partial<Record<'type' | 'needs' | 'timing' | 'reach' | 'name' | 'email' | 'phone', string>>;
 
 const field =
-  'mt-2 block w-full rounded-xl border border-ink/60 bg-bg px-4 py-3.5 text-body text-ink shadow-well placeholder:text-ink/70';
+  'mt-2 block w-full rounded-md border border-ink/60 bg-bg px-4 py-3.5 text-body text-ink shadow-well placeholder:text-ink/70';
 const label = 'block text-small font-medium';
 const errorText = 'mt-2 text-small font-medium text-accent';
 const contactLink = 'inline-block py-2.5 underline underline-offset-4 hover:no-underline';
@@ -42,7 +42,7 @@ function Choice({
 }) {
   return (
     <label
-      className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-xl px-4 py-3 shadow-rest font-medium transition-colors duration-200 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${
+      className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-md px-4 py-3 shadow-rest font-medium transition-colors duration-200 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${
         checked ? 'bg-ink text-bg' : 'bg-surface hover:bg-ink/15'
       }`}
     >
@@ -69,7 +69,6 @@ function Group({ legend, error, id, children }: { legend: string; error?: string
 }
 
 export function Contact() {
-  const notice = useRef<ExampleNoticeHandle>(null);
   const panel = useRef<HTMLDivElement>(null);
   const { scroll } = useDepth();
   // Before the script runs every step shows at once, so the form still works as one plain page.
@@ -150,20 +149,18 @@ export function Contact() {
         }
       }
     }
-    if (!site.formsLive) {
-      event.preventDefault();
-      event.currentTarget.reset();
-      setType('');
-      setNeeds([]);
-      setTiming('');
-      setReach('');
-      setName('');
-      setEmail('');
-      setPhone('');
-      setMessage('');
-      setStep(0);
-      notice.current?.open();
-    }
+    event.preventDefault();
+    event.currentTarget.reset();
+    setType('');
+    setNeeds([]);
+    setTiming('');
+    setReach('');
+    setName('');
+    setEmail('');
+    setPhone('');
+    setMessage('');
+    setStep(0);
+    sayThanks();
   }
 
   const toggleNeed = (value: string) =>
@@ -292,7 +289,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="slab scroll-mt-24 bg-surface px-5 py-24 md:px-8 md:py-40"
+      className="slab scroll-mt-24 bg-surface px-5 py-24 md:px-8 md:py-28"
     >
       <RiseGroup className="mx-auto grid max-w-[90rem] gap-12 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-8 md:gap-y-12">
         <Rise className="text-center md:col-span-5 md:col-start-1 md:row-start-1 md:text-left" mask>
@@ -302,7 +299,7 @@ export function Contact() {
           <p className="mx-auto mt-6 max-w-[38ch] text-statement md:mx-0">
             Your first conversation is free, and we reply within one business day.
           </p>
-          <dl className="mt-10 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          <dl className="mt-10 grid gap-x-8 gap-y-4 sm:max-md:grid-cols-2">
             <div>
               <dt className="font-medium">Phone</dt>
               <dd>
@@ -314,12 +311,12 @@ export function Contact() {
             <div>
               <dt className="font-medium">Email</dt>
               <dd>
-                <a href={contactInfo.emailHref} className={`${contactLink} break-all`}>
+                <a href={contactInfo.emailHref} className={`${contactLink} [overflow-wrap:anywhere]`}>
                   {contactInfo.email}
                 </a>
               </dd>
             </div>
-            <div className="sm:col-span-2">
+            <div className="sm:max-md:col-span-2">
               <dt className="font-medium">Where we meet</dt>
               <dd>
                 {contactInfo.meetings} {contactInfo.hours}
@@ -330,29 +327,10 @@ export function Contact() {
 
         <Rise className="md:col-span-7 md:col-start-6 md:row-span-2 md:row-start-1 md:sticky md:top-28 md:self-start">
           <form
-            action={contactInfo.formAction}
-            method="POST"
             noValidate
             onSubmit={onSubmit}
-            className="rounded-3xl bg-bg p-6 shadow-lift md:p-10"
+            className="rounded-lg bg-bg p-6 shadow-lift md:p-10"
           >
-            <input type="hidden" name="_subject" value="New consultation request" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_next" value={`${site.url}/thanks`} />
-            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" />
-            {mounted && (
-              <>
-                <input type="hidden" name="client_type" value={type} />
-                <input type="hidden" name="needs" value={needs.join(', ')} />
-                <input type="hidden" name="timing" value={timing} />
-                <input type="hidden" name="reach" value={reach} />
-                <input type="hidden" name="name" value={name} />
-                <input type="hidden" name="email" value={email} />
-                <input type="hidden" name="phone" value={phone} />
-                <input type="hidden" name="message" value={message} />
-              </>
-            )}
-
             {mounted ? (
               <>
                 {/* Progress: a filled bar and the four step names, the current one in full ink. */}
@@ -383,7 +361,7 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={() => go(step - 1)}
-                      className="inline-flex items-center rounded-xl px-5 py-4 font-medium underline underline-offset-4 hover:no-underline"
+                      className="inline-flex items-center rounded-md px-5 py-4 font-medium underline underline-offset-4 hover:no-underline"
                     >
                       Back
                     </button>
@@ -410,10 +388,6 @@ export function Contact() {
               </div>
             )}
           </form>
-          <ExampleNotice
-            ref={notice}
-            onClose={() => panel.current?.querySelector<HTMLElement>('input, textarea')?.focus()}
-          />
         </Rise>
         <Rise className="md:col-span-5 md:col-start-1 md:row-start-2 md:self-start">
           <AreaMap />

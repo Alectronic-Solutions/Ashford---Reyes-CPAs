@@ -14,8 +14,6 @@ const config: Config = {
         ink: '#15201B',
         accent: '#7A1F34',
         delta: '#2E5B52',
-        // The faces of the year wheel: one step darker than the green they turn on.
-        'delta-deep': '#22463F',
       },
       fontFamily: {
         display: ['var(--font-fraunces)', 'Georgia', 'serif'],
@@ -23,11 +21,11 @@ const config: Config = {
       },
       boxShadow: {
         // Only for things that are lifted off the page in 3D: a tilted card, a stacked ledger sheet, a menu.
-        lift: 'inset 0 1px 0 rgb(255 255 255 / 0.4), 0 2px 4px rgb(21 32 27 / 0.12), 0 14px 28px -8px rgb(21 32 27 / 0.3), 0 40px 80px -30px rgb(21 32 27 / 0.55)',
-        // Resting depth for cards, panels and photos: a lit top edge, a contact shadow and a soft ambient one.
-        rest: 'inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1px 2px rgb(21 32 27 / 0.14), 0 8px 16px -6px rgb(21 32 27 / 0.22), 0 22px 36px -18px rgb(21 32 27 / 0.32)',
-        // Buttons: a raised key with a darker underside that sinks when pressed.
-        key: 'inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -3px 0 rgb(0 0 0 / 0.2), 0 6px 14px -4px rgb(21 32 27 / 0.45)',
+        lift: '0 1px 2px rgb(21 32 27 / 0.12), 0 18px 40px -18px rgb(21 32 27 / 0.35)',
+        // Things at rest sit flat on the page, with only a contact shadow.
+        rest: '0 1px 2px rgb(21 32 27 / 0.1)',
+        // Buttons: a pressed-in lower edge.
+        key: 'inset 0 -2px 0 rgb(0 0 0 / 0.2)',
         // Fields sit slightly recessed.
         well: 'inset 0 2px 4px rgb(21 32 27 / 0.14)',
       },

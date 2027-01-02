@@ -7,11 +7,9 @@ import { withBase } from './basePath';
 
 const WIDTHS = [480, 960, 1600];
 
-// The hero stills are preloaded by their exact URL, so they stay as the original files.
-const KEEP_AS_IS = /\/vineyard-(poster|end)/;
 
 export default function imageLoader({ src, width }: { src: string; width: number; quality?: number }): string {
-  if (!src.startsWith('/photos/') || !src.endsWith('.jpg') || KEEP_AS_IS.test(src)) return withBase(src);
+  if (!src.startsWith('/photos/') || !src.endsWith('.jpg')) return withBase(src);
   const size = WIDTHS.find((w) => w >= width) ?? WIDTHS[WIDTHS.length - 1];
   return withBase(`${src.slice(0, -'.jpg'.length)}-${size}.webp`);
 }

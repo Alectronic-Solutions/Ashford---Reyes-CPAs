@@ -1,11 +1,10 @@
 import type { MetadataRoute } from 'next';
-import { site } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: '/thanks' },
-    sitemap: `${site.url}/sitemap.xml`,
+    // Crawlers may read the pages, which is how they see the noindex on each one.
+    rules: { userAgent: '*', allow: '/' },
   };
 }

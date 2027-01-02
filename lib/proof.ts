@@ -6,19 +6,6 @@ import { glue } from './text';
 
 export const sampleNote = glue('Sample figures, stories and quotes for demonstration.\nNone describe real clients.');
 
-export const stats = glue([
-  { value: '1987', label: 'Year the Lodi office opened' },
-  { value: '640+', label: 'Clients across San Joaquin County' },
-  { value: '210', label: 'Farms, vineyards and wineries' },
-  { value: '98%', label: 'Clients who stay with us each year' },
-]);
-
-export const rating = { score: '4.9', count: 212, source: 'Google reviews' };
-
-export const credentials = glue(
-  'Licensed by the California Board of Accountancy. Members of the AICPA and the California Society of CPAs. QuickBooks ProAdvisors on staff.',
-);
-
 export type Story = {
   industry: string;
   client: string;

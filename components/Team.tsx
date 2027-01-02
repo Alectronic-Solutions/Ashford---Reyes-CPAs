@@ -14,7 +14,7 @@ export function Team({ variant = 'home' }: { variant?: 'home' | 'page' }) {
       id="team"
       aria-labelledby={variant === 'home' ? 'team-title' : undefined}
       aria-label={variant === 'page' ? 'Team members' : undefined}
-      className={`mx-auto max-w-page scroll-mt-24 px-5 pb-24 md:px-8 md:pb-40 ${variant === 'home' ? 'pt-8 md:pt-16' : ''}`}
+      className={`mx-auto max-w-page scroll-mt-24 px-5 pb-24 md:px-8 md:pb-28 ${variant === 'home' ? 'pt-8 md:pt-16' : ''}`}
     >
       {variant === 'home' && (
         <RiseGroup>
@@ -41,7 +41,7 @@ export function Team({ variant = 'home' }: { variant?: 'home' | 'page' }) {
         {shown.map((person, i) => (
           <Rise as="li" key={person.name} className={`text-center md:text-left ${i % 2 === 1 ? 'md:mt-16' : ''}`}>
             <Tilt max={7}>
-              <Link prefetch={false} href={`/team/${person.slug}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-surface shadow-rest">
+              <Link prefetch={false} href={`/team/${person.slug}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/5] overflow-hidden rounded-md bg-surface shadow-rest">
                 <Image
                   src={person.src}
                   alt=""

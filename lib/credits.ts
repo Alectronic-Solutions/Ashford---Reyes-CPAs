@@ -1,7 +1,11 @@
-/* Every photograph and clip on the site, with its maker. All are used under the Pexels licence. */
+/* Every photograph and clip on the site, with its maker. All are used under the Pexels licence. The early summer photo in the vineyard walk was made with an image generator, so it has no photographer. */
 export const credits: { what: string; who: string; url: string }[] = [
   { what: 'Hero video: a walk down an autumn vine row', who: 'Tjasa Strehar', url: 'https://www.pexels.com/video/5694810/' },
   { what: 'Vineyard rows in winter fog', who: 'Regina Tommasi', url: 'https://www.pexels.com/photo/30367678/' },
+  { what: 'Young vines under a clear sky (March and April)', who: 'Juan Pablo Serrano', url: 'https://www.pexels.com/photo/1047333/' },
+  { what: 'Ripe grapes on the vine (July and August)', who: 'James Collington', url: 'https://www.pexels.com/photo/33309736/' },
+  { what: 'A crate of harvested grapes', who: 'Ilias Nikolarakis', url: 'https://www.pexels.com/photo/4681328/' },
+  { what: 'Autumn vines turning gold', who: 'Vaidas Vaiciulis', url: 'https://www.pexels.com/photo/7056293/' },
   { what: 'Old head-trained vines after harvest', who: 'Álvaro Carrilho', url: 'https://www.pexels.com/photo/10969992/' },
   { what: 'A grassy path between rows of vines', who: 'Christopher Politano', url: 'https://www.pexels.com/photo/28384559/' },
   { what: 'A tractor in a vineyard row', who: 'Richard Frazier', url: 'https://www.pexels.com/photo/27260999/' },

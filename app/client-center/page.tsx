@@ -41,31 +41,32 @@ export default function Page() {
     <>
       <PageHeader
         title="Client center"
+        season={0}
         lede="Send documents, sign returns and pay invoices, all in one place."
         note="Example site: the portal and payment buttons are switched off until the firm’s own providers are connected."
       />
       <section aria-label="Client tasks" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-32">
-        <RiseGroup as="ul" className="grid gap-4 md:grid-cols-3 md:gap-8">
+        <RiseGroup as="ul" className="border-b border-ink/25">
           {tasks.map((t) => (
-            <Rise as="li" key={t.id} className="flex flex-col rounded-2xl bg-surface p-6 shadow-rest md:p-8">
-              <h2 id={t.id} className="scroll-mt-28 text-h3">
+            <Rise as="li" key={t.id} className="grid gap-4 border-t border-ink/25 py-8 md:grid-cols-12 md:gap-8 md:py-10">
+              <h2 id={t.id} className="scroll-mt-28 text-h3 md:col-span-4">
                 {t.title}
               </h2>
-              <p className="mt-4 max-w-[44ch]">{t.text}</p>
-              <div className="mt-auto pt-8">
+              <p className="max-w-[52ch] md:col-span-5">{t.text}</p>
+              <div className="md:col-span-3">
                 {t.href ? (
                   <a href={t.href} className={buttonClass}>
                     {t.action}
                   </a>
                 ) : (
-                  <p className="text-small font-medium">Available at launch. Until then, call or email the office.</p>
+                  <p className="text-small font-medium">Switched off in this demo.</p>
                 )}
               </div>
             </Rise>
           ))}
         </RiseGroup>
       </section>
-      <section aria-labelledby="help-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <section aria-labelledby="help-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <div className="grid gap-8 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-5">
             <Rise mask>
@@ -79,7 +80,7 @@ export default function Page() {
           </RiseGroup>
           <RiseGroup className="md:col-span-7">
             <Rise>
-              <PersonCard person={person('Henry Park')} heading="Client services" />
+              <PersonCard person={person('Henry Park')} heading="Ask for Henry" />
             </Rise>
           </RiseGroup>
         </div>

@@ -13,7 +13,7 @@ import { Stories } from '@/components/Proof';
 import { Rise, RiseGroup } from '@/components/Reveal';
 import { Contact } from '@/components/Contact';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -21,8 +21,9 @@ export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
 }
 
-export function generateMetadata({ params }: Props) {
-  const i = industry(params.slug);
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const i = industry(slug);
   if (!i) return {};
   return pageMetadata({
     title: i.name,
@@ -34,8 +35,9 @@ export function generateMetadata({ params }: Props) {
 
 const subhead = 'text-h2';
 
-export default function Page({ params }: Props) {
-  const i = industry(params.slug);
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const i = industry(slug);
   if (!i) notFound();
   const theirStories = stories.filter((s) => s.industry === i.slug);
 
@@ -43,7 +45,7 @@ export default function Page({ params }: Props) {
     <>
       <PageHeader title={i.name} lede={i.lede} photo={i.photo} />
 
-      <section aria-label="Overview" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <section aria-label="Overview" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-7 md:col-start-6">
             {i.intro.map((p, n) => (
@@ -77,7 +79,7 @@ export default function Page({ params }: Props) {
               <Rise
                 as="li"
                 key={y.when}
-                className="grid gap-4 rounded-2xl bg-bg/10 p-6 md:grid-cols-12 md:gap-8 md:p-10"
+                className="grid gap-4 rounded-md bg-bg/10 p-6 md:grid-cols-12 md:gap-8 md:p-10"
               >
                 <h3 className="font-display text-h3 md:col-span-4">
                   {y.when}
@@ -99,12 +101,12 @@ export default function Page({ params }: Props) {
       </section>
 
       {i.gallery && (
-        <section aria-label="Through the seasons" className="mx-auto max-w-page px-5 pt-24 md:px-8 md:pt-40">
+        <section aria-label="Through the seasons" className="mx-auto max-w-page px-5 pt-24 md:px-8 md:pt-28">
           <RiseGroup as="ul" className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
             {i.gallery.map((g, n) => (
               <Rise as="li" key={g.src} className={n % 2 === 1 ? 'md:mt-20' : ''}>
                 <Tilt max={6}>
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-2xl shadow-rest">
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-md shadow-rest">
                     <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 23vw, 50vw" className="object-cover" />
                   </div>
                 </Tilt>
@@ -114,7 +116,7 @@ export default function Page({ params }: Props) {
         </section>
       )}
 
-      <section aria-labelledby="help-title" className="mx-auto max-w-page px-5 py-24 md:px-8 md:py-40">
+      <section aria-labelledby="help-title" className="mx-auto max-w-page px-5 py-24 md:px-8 md:py-28">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-5">
             <div className="md:sticky md:top-28">
@@ -145,7 +147,7 @@ export default function Page({ params }: Props) {
           </RiseGroup>
           <RiseGroup as="ul" className="grid gap-10 md:col-span-7 md:gap-12 lg:grid-cols-2 lg:gap-x-8">
             {i.help.map((h) => (
-              <Rise as="li" key={h.name} className="rounded-lg border-l-4 border-accent pl-5">
+              <Rise as="li" key={h.name} className="border-t border-ink/25 pt-5">
                 <h3 className="font-display text-h3">
                   {h.name}
                 </h3>

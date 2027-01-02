@@ -29,10 +29,10 @@ export function Footer() {
     <footer className="slab overflow-hidden bg-ink text-bg">
       {/* The close: one last, plain ask before the details. */}
       <div className="mx-auto max-w-[90rem] px-5 pb-16 pt-20 text-center md:px-8 md:pb-24 md:pt-32 md:text-left">
-        <h2 className="text-h2 lg:text-display">Talk to us before December&nbsp;31.</h2>
+        <h2 className="text-h2 lg:text-display">Start with a conversation.</h2>
         <div className="mt-8 flex flex-col gap-6 md:mt-12 md:flex-row md:items-center md:justify-between md:gap-8">
           <p className="mx-auto max-w-[44ch] text-statement md:mx-0">
-            The fall planning meeting is where this year&rsquo;s tax bill is decided. The first conversation is free.
+            Most of a tax bill is decided before the return is ever filed. Yours costs nothing to start.
           </p>
           <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <Link prefetch={false} href="/contact" className={buttonClass}>
@@ -46,10 +46,10 @@ export function Footer() {
       </div>
 
       <div className="mx-auto max-w-[90rem] px-5 md:px-8">
-        <div className="grid gap-12 rounded-3xl bg-bg/[0.06] p-6 md:p-10 lg:grid-cols-12 lg:gap-8">
+        <div className="grid gap-12 rounded-lg bg-bg/[0.06] p-6 md:p-10 lg:grid-cols-12 lg:gap-8">
           {/* The firm, where it works, and how to reach it. */}
           <div className="text-center md:text-left lg:col-span-4">
-            <Link href="/" aria-label="Ashford and Reyes CPAs, home" className="inline-block">
+            <Link href="/" className="inline-block">
               <Logo light size="lg" />
             </Link>
             <p className="mx-auto mt-3 max-w-[36ch] text-bg/85 md:mx-0">
@@ -73,7 +73,7 @@ export function Footer() {
               <div>
                 <dt className="sr-only">Email</dt>
                 <dd>
-                  <a href={contactInfo.emailHref} className={`break-all ${plainLink}`}>
+                  <a href={contactInfo.emailHref} className={`[overflow-wrap:anywhere] ${plainLink}`}>
                     {contactInfo.email}
                   </a>
                 </dd>
@@ -101,7 +101,7 @@ export function Footer() {
             </div>
             <div className="grid gap-2 md:hidden">
               {columns.map((c) => (
-                <details key={c.title} className="group rounded-2xl bg-bg/[0.06]">
+                <details key={c.title} className="group rounded-md bg-bg/[0.06]">
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-center gap-3 px-4 font-medium [&::-webkit-details-marker]:hidden">
                     {c.title}
                     <svg
@@ -146,7 +146,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-[90rem] flex-col gap-x-8 gap-y-3 px-5 pb-8 pt-6 text-center text-small md:flex-row md:text-left md:items-center md:justify-between md:px-8 md:pb-10">
+      <div className="mx-auto flex max-w-[90rem] flex-col gap-x-8 gap-y-3 px-5 pb-24 pt-6 text-center text-small md:flex-row md:text-left md:items-center md:justify-between md:px-8 md:pb-10">
         <ul className="flex flex-wrap justify-center gap-x-6 md:justify-start">
           {legalLinks.map((l) => (
             <li key={l.href}>
@@ -155,13 +155,18 @@ export function Footer() {
               </Link>
             </li>
           ))}
+          <li>
+            <button type="button" data-ask className="inline-block py-3 text-bg/85 hover:text-bg hover:underline">
+              Ask a question
+            </button>
+          </li>
         </ul>
         <div className="flex flex-wrap items-center justify-center gap-x-6 md:justify-start">
           <a href="#main" className="inline-block py-3 text-bg/85 hover:text-bg hover:underline">
             Back to top
           </a>
           <p>
-            Website by{' '}
+            Fictional firm. Demo site by{' '}
             <a href="https://alectronicsolutions.com" className={plainLink}>
               Alectronic Solutions
             </a>

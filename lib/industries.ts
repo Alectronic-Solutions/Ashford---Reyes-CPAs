@@ -98,7 +98,7 @@ export const industries: Industry[] = glue([
     year: [
       {
         when: 'January to April',
-        you: 'W-2s, 1099s and the annual return.',
+        you: 'W‑2s, 1099s and the annual return.',
         we: 'File year-end payroll forms, close the books and prepare the business and owner returns together.',
       },
       {

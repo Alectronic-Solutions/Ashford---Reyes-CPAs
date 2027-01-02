@@ -6,8 +6,8 @@ import { contactInfo } from '@/lib/site';
 /** The named person to ask, with a portrait and two ways to reach them. */
 export function PersonCard({ person, heading = 'Your contact' }: { person: Person; heading?: string }) {
   return (
-    <div className="grid grid-cols-[7rem_1fr] items-start gap-5 rounded-3xl bg-surface p-5 shadow-rest md:grid-cols-[9rem_1fr] md:gap-8 md:p-8">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-rest">
+    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-4 min-[375px]:grid-cols-[7rem_minmax(0,1fr)] min-[375px]:gap-5 rounded-lg bg-surface p-5 shadow-rest md:grid-cols-[9rem_1fr] md:gap-8 md:p-8">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-md shadow-rest">
         <Image
           src={person.src}
           alt={person.alt}

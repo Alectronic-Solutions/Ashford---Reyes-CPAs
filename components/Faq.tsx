@@ -46,7 +46,7 @@ export function Faq({ variant = 'home' }: { variant?: 'home' | 'page' }) {
       id="faq"
       aria-labelledby={home ? 'faq-title' : undefined}
       aria-label={home ? undefined : 'Questions and answers'}
-      className={`mx-auto max-w-page scroll-mt-24 px-5 pb-24 md:px-8 md:pb-40 ${home ? 'pt-8 md:pt-16' : ''}`}
+      className={`mx-auto max-w-page scroll-mt-24 px-5 pb-24 md:px-8 md:pb-28 ${home ? 'pt-8 md:pt-16' : ''}`}
     >
       <div className="grid gap-10 md:grid-cols-12 md:gap-8">
         <RiseGroup className={home ? 'md:col-span-4' : 'md:col-span-4 lg:col-span-5'}>
@@ -65,12 +65,12 @@ export function Faq({ variant = 'home' }: { variant?: 'home' | 'page' }) {
                 </Rise>
               </>
             ) : (
-              <Rise className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift md:aspect-[4/5]">
+              <Rise className="relative aspect-[4/3] overflow-hidden rounded-lg shadow-lift md:aspect-[4/5]">
                 <Image
                   src="/photos/hero-end.jpg"
                   alt="A W-9 and a 1040 form lying on a desk"
                   fill
-                  sizes="(min-width: 1024px) 40vw, (min-width: 768px) 33vw, 100vw"
+                  sizes="(min-width: 1024px) 70vw, (min-width: 768px) 62vw, 112vw"
                   className="object-cover object-[30%_50%]"
                 />
               </Rise>
@@ -82,7 +82,7 @@ export function Faq({ variant = 'home' }: { variant?: 'home' | 'page' }) {
           <Rise>
             <div className="grid gap-1.5">
               {shown.map((item) => (
-                <details key={item.q} className="group rounded-2xl bg-surface shadow-rest">
+                <details key={item.q} className="group rounded-md bg-surface shadow-rest">
                   <summary className="flex min-h-[44px] cursor-pointer list-none items-start justify-between gap-6 px-5 py-5 font-display text-h3 font-semibold [&::-webkit-details-marker]:hidden">
                     <span>{item.q}</span>
                     <span aria-hidden="true" className="relative mt-2 h-4 w-4 shrink-0">

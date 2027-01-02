@@ -1,0 +1,16 @@
+/* An accountant's marks. A red pencil ticks each line off and rules a double line under the last quote as you
+   scroll. Without scroll timelines, or with reduced motion, the marks are already made. */
+.tick { width: 1.5rem; height: 1.5rem; flex: none; translate: 0 0.3rem; }
+.tick path { fill: none; stroke: theme('colors.accent'); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: currentColor; opacity: 0.45; transform-origin: left; }
+.total { display: block; height: 5px; border-block: 1px solid currentColor; transform-origin: left; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .item { view-timeline: --item; }
+    .tick path { animation: mark linear both; animation-timeline: --item; animation-range: cover 18% cover 34%; }
+    .rule, .total { animation: rule linear both; animation-timeline: --item; animation-range: entry 0% cover 34%; }
+  }
+}
+@keyframes mark { from { stroke-dashoffset: 1; } }
+@keyframes rule { from { transform: scaleX(0); } }

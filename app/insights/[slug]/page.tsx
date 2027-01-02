@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import { pageMetadata } from '@/lib/metadata';
 import { formatDate, insight, insightNote, insights } from '@/lib/insights';
@@ -6,9 +7,10 @@ import { site } from '@/lib/site';
 import { PersonCard } from '@/components/PersonCard';
 import { InsightCards } from '@/components/InsightList';
 import { Rise, RiseGroup } from '@/components/Reveal';
+import { FarmTest } from '@/components/FarmTest';
 import { DepthPhoto } from '@/components/Depth';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -16,8 +18,9 @@ export function generateStaticParams() {
   return insights.map((a) => ({ slug: a.slug }));
 }
 
-export function generateMetadata({ params }: Props) {
-  const a = insight(params.slug);
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const a = insight(slug);
   if (!a) return {};
   return pageMetadata({
     title: a.title,
@@ -27,8 +30,9 @@ export function generateMetadata({ params }: Props) {
   });
 }
 
-export default function Page({ params }: Props) {
-  const a = insight(params.slug);
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const a = insight(slug);
   if (!a) notFound();
   const author = person(a.author);
   const more = insights.filter((other) => other.slug !== a.slug);
@@ -71,13 +75,14 @@ export default function Page({ params }: Props) {
           />
         </header>
 
-        <div className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+        <div className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
           <div className="grid gap-12 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-7 md:col-start-6">
               <p className="max-w-[40ch] text-statement">{a.summary}</p>
-              <p className="mt-6 max-w-[60ch] border-l-2 border-accent pl-4 text-small">{insightNote}</p>
+              <p className="mt-6 max-w-[60ch] border-t-2 border-accent pt-4 text-small">{insightNote}</p>
               {a.sections.map((section) => (
-                <section key={section.heading} className="mt-14">
+                <Fragment key={section.heading}>
+                <section className="mt-14">
                   <h2 className="font-display text-h3">
                     {section.heading}
                   </h2>
@@ -87,6 +92,8 @@ export default function Page({ params }: Props) {
                     </p>
                   ))}
                 </section>
+                {section.heading === 'The farmer rule' && <FarmTest />}
+                </Fragment>
               ))}
             </div>
             <aside aria-label="About the author" className="md:col-span-4 md:col-start-1 md:row-start-1">
@@ -99,7 +106,7 @@ export default function Page({ params }: Props) {
       </article>
 
       {more.length > 0 && (
-        <section aria-labelledby="more-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+        <section aria-labelledby="more-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
           <h2 id="more-title" className="mb-10 text-h3">
             More insights
           </h2>

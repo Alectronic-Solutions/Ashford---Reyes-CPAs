@@ -8,7 +8,7 @@ import { Rise, RiseGroup } from '@/components/Reveal';
 import { Tilt } from '@/components/Depth';
 import { buttonClass, textLink } from '@/components/Button';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -16,8 +16,9 @@ export function generateStaticParams() {
   return people.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: Props) {
-  const p = personBySlug(params.slug);
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const p = personBySlug(slug);
   if (!p) return {};
   return pageMetadata({
     title: `${p.name}, ${p.title}`,
@@ -27,19 +28,20 @@ export function generateMetadata({ params }: Props) {
   });
 }
 
-export default function Page({ params }: Props) {
-  const p = personBySlug(params.slug);
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const p = personBySlug(slug);
   if (!p) notFound();
   const others = people.filter((other) => other.slug !== p.slug).slice(0, 4);
 
   return (
     <>
-      <article className="mx-auto max-w-page px-5 pb-24 pt-16 md:px-8 md:pb-40 md:pt-28">
+      <article className="mx-auto max-w-page px-5 pb-24 pt-16 md:px-8 md:pb-28 md:pt-28">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-5">
             <Rise>
               <Tilt max={6}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface shadow-rest">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-surface shadow-rest">
                   <Image
                     src={p.src}
                     alt={p.alt}
@@ -66,7 +68,7 @@ export default function Page({ params }: Props) {
               </Rise>
             ))}
             <Rise className="mt-10 grid gap-8 sm:grid-cols-2">
-              <div className="rounded-lg border-l-4 border-accent pl-5">
+              <div className="border-t border-ink/25 pt-5">
                 <h2 className="font-medium">Background</h2>
                 <ul className="mt-2 grid gap-1.5">
                   {p.background.map((b) => (
@@ -74,7 +76,7 @@ export default function Page({ params }: Props) {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-lg border-l-4 border-delta pl-5">
+              <div className="border-t border-ink/25 pt-5">
                 <h2 className="font-medium">Outside the office</h2>
                 <p className="mt-2">{p.outside}</p>
               </div>
@@ -111,7 +113,7 @@ export default function Page({ params }: Props) {
             {others.map((o) => (
               <li key={o.slug}>
                 <Tilt max={7}>
-                  <Link href={`/team/${o.slug}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/5] overflow-hidden rounded-2xl shadow-rest">
+                  <Link href={`/team/${o.slug}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/5] overflow-hidden rounded-md shadow-rest">
                     <Image src={o.src} alt="" fill sizes="(min-width: 768px) 23vw, 50vw" className={`object-cover ${o.focus ?? ''}`} />
                   </Link>
                 </Tilt>

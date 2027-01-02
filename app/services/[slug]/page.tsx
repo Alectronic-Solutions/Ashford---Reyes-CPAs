@@ -13,7 +13,7 @@ import { InsightCards } from '@/components/InsightList';
 import { Rise, RiseGroup } from '@/components/Reveal';
 import { Contact } from '@/components/Contact';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -21,8 +21,9 @@ export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: Props) {
-  const s = service(params.slug);
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const s = service(slug);
   if (!s) return {};
   return pageMetadata({
     title: s.name,
@@ -34,8 +35,9 @@ export function generateMetadata({ params }: Props) {
 
 const subhead = 'text-h2';
 
-export default function Page({ params }: Props) {
-  const s = service(params.slug);
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const s = service(slug);
   if (!s) notFound();
   const forWhom = industries.filter((i) => i.services.includes(s.slug));
   const reading = s.insight ? insight(s.insight) : undefined;
@@ -44,7 +46,7 @@ export default function Page({ params }: Props) {
     <>
       <PageHeader title={s.name} lede={s.lede} photo={s.photo} />
 
-      <section aria-labelledby="included-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <section aria-labelledby="included-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-5">
             <div className="md:sticky md:top-28">
@@ -60,7 +62,7 @@ export default function Page({ params }: Props) {
           </RiseGroup>
           <RiseGroup as="ul" className="grid gap-10 md:col-span-7 md:gap-12 lg:grid-cols-2 lg:gap-x-8">
             {s.included.map((item) => (
-              <Rise as="li" key={item.name} className="rounded-lg border-l-4 border-accent pl-5">
+              <Rise as="li" key={item.name} className="border-t border-ink/25 pt-5">
                 <h3 className="font-display text-h3">
                   {item.name}
                 </h3>
@@ -80,25 +82,25 @@ export default function Page({ params }: Props) {
               </h2>
             </Rise>
           </RiseGroup>
-          <RiseGroup as="ul" className="mt-10 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-8">
+          <RiseGroup as="ul" className="mt-10 border-t border-ink/30 md:mt-14">
             {forWhom.map((i) => (
               <Rise as="li" key={i.slug}>
-                <Link href={`/industries/${i.slug}`} className="group block h-full overflow-hidden rounded-2xl bg-bg shadow-rest">
-                  <span className="relative block aspect-[3/2] overflow-hidden">
+                <Link href={`/industries/${i.slug}`} className="group grid items-center gap-5 border-b border-ink/30 py-6 sm:grid-cols-[13rem_1fr] md:gap-10 lg:grid-cols-[16rem_1fr]">
+                  <span className="relative block aspect-[3/2] overflow-hidden rounded-md">
                     <Image
                       src={i.photo.src}
                       alt=""
                       fill
-                      sizes="(min-width: 768px) 30vw, 100vw"
+                      sizes="(min-width: 640px) 16rem, 100vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </span>
-                  <span className="block p-6 md:p-8">
+                  <span className="block">
                     <span className="block font-display text-h3 font-semibold group-hover:text-accent">
                       {i.name}
                     </span>
                     <span className="mt-2 block">{i.blurb}</span>
-                    <span className="mt-6 block font-medium underline decoration-accent decoration-2 underline-offset-8">
+                    <span className="mt-4 block font-medium underline decoration-accent decoration-2 underline-offset-8">
                       {glue(`How we work with ${i.name.toLowerCase()}`)}
                     </span>
                   </span>
@@ -109,7 +111,7 @@ export default function Page({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="questions-title" className="mx-auto max-w-page px-5 py-24 md:px-8 md:py-40">
+      <section aria-labelledby="questions-title" className="mx-auto max-w-page px-5 py-24 md:px-8 md:py-28">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-5">
             <Rise mask>

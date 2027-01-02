@@ -3,7 +3,6 @@ import { glue } from '@/lib/text';
 import { contactInfo } from '@/lib/site';
 import { PageHeader } from '@/components/PageHeader';
 import { Rise, RiseGroup } from '@/components/Reveal';
-import { Tilt } from '@/components/Depth';
 import { buttonClass } from '@/components/Button';
 
 export const metadata = pageMetadata({
@@ -67,7 +66,7 @@ export default function Page() {
         photo={{ src: '/photos/meeting-advisor.jpg', alt: 'An advisor walking a client through printed figures across a wooden desk' }}
       />
 
-      <section aria-labelledby="why-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-40">
+      <section aria-labelledby="why-title" className="mx-auto max-w-page px-5 pb-24 md:px-8 md:pb-28">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <RiseGroup className="md:col-span-5">
             <Rise mask>
@@ -78,7 +77,7 @@ export default function Page() {
           </RiseGroup>
           <RiseGroup as="ul" className="grid gap-10 md:col-span-7 lg:grid-cols-2 lg:gap-x-8">
             {reasons.map((r) => (
-              <Rise as="li" key={r.title} className="rounded-lg border-l-4 border-accent pl-5">
+              <Rise as="li" key={r.title} className="border-t border-ink/25 pt-5">
                 <h3 className="text-h3">{r.title}</h3>
                 <p className="mt-3 max-w-[44ch]">{r.text}</p>
               </Rise>
@@ -87,7 +86,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section aria-labelledby="roles-title" className="slab bg-ink px-5 py-24 text-bg md:px-8 md:py-40">
+      <section aria-labelledby="roles-title" className="slab bg-ink px-5 py-24 text-bg md:px-8 md:py-28">
         <div className="mx-auto max-w-[90rem]">
           <RiseGroup>
             <Rise mask>
@@ -96,28 +95,32 @@ export default function Page() {
               </h2>
             </Rise>
           </RiseGroup>
-          <RiseGroup as="ul" className="mt-12 grid gap-6 md:mt-20 lg:grid-cols-3 lg:gap-8">
+          <RiseGroup as="ul" className="mt-12 border-b border-bg/30 md:mt-20">
             {roles.map((r) => (
-              <Tilt as="li" key={r.title} max={4}>
-                <div className="flex h-full flex-col rounded-2xl bg-bg p-6 text-ink shadow-rest md:p-8">
+              <Rise
+                as="li"
+                key={r.title}
+                className="grid gap-6 border-t border-bg/30 py-10 md:grid-cols-12 md:gap-8 md:py-14"
+              >
+                <div className="md:col-span-4">
                   <h3 className="text-h3">{r.title}</h3>
-                  <p className="mt-1 font-medium text-accent">{r.terms}</p>
-                  <p className="mt-5">{r.text}</p>
-                  <ul className="mt-5 grid gap-2">
+                  <p className="mt-2">{r.terms}</p>
+                </div>
+                <div className="md:col-span-5">
+                  <p className="max-w-[52ch]">{r.text}</p>
+                  <p className="mt-5 font-medium">What helps</p>
+                  <ul className="mt-2 grid list-disc gap-1 pl-5 marker:text-bg/60">
                     {r.asks.map((a) => (
-                      <li key={a} className="flex items-baseline gap-3">
-                        <span aria-hidden="true" className="h-2 w-2 shrink-0 translate-y-[-2px] rounded-full bg-accent" />
-                        {a}
-                      </li>
+                      <li key={a}>{a}</li>
                     ))}
                   </ul>
-                  <div className="mt-auto pt-8">
-                    <a href={apply(r.title)} className={buttonClass}>
-                      Apply for this role
-                    </a>
-                  </div>
                 </div>
-              </Tilt>
+                <div className="md:col-span-3 md:text-right">
+                  <a href={apply(r.title)} aria-label={`Apply for ${r.title}`} className={buttonClass}>
+                    Apply
+                  </a>
+                </div>
+              </Rise>
             ))}
           </RiseGroup>
           <p className="mt-12 max-w-[56ch]">

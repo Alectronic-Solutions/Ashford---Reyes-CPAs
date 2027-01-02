@@ -40,7 +40,7 @@ export function AreaMap() {
   return (
     <figure>
       <Tilt max={3}>
-        <div className="overflow-hidden rounded-3xl border border-ink/40 bg-bg shadow-lift">
+        <div className="overflow-hidden rounded-lg border border-ink/40 bg-bg shadow-lift">
           <svg viewBox="0 0 600 440" role="img" aria-labelledby="area-title area-desc" className="block h-auto w-full">
             <title id="area-title">The area we serve</title>
             <desc id="area-desc">

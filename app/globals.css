@@ -76,12 +76,12 @@
   select,
   textarea,
   button {
-    @apply rounded-xl;
+    @apply rounded-md;
   }
 
   dialog,
   video {
-    @apply rounded-2xl;
+    @apply rounded-md;
   }
 
   ::selection {
@@ -97,12 +97,11 @@
 }
 
 /*
-  A full-width band set in from the screen edge as a rounded slab, so no section meets the viewport
-  with a square corner. Adjacent slabs share one gap, because vertical margins collapse.
+  A full-width field of colour, edge to edge, so each chapter of the page turns like a page.
 */
 @layer components {
   .slab {
-    @apply mx-3 my-3 rounded-3xl shadow-rest md:mx-5 md:my-5 md:rounded-[2rem];
+    @apply w-full;
   }
 }
 
@@ -127,49 +126,15 @@
   }
 }
 
-/*
-  The one gradient on the page, allowed for the hero by the brief: a dark #15201B scrim under the text.
-  The vineyard clip is bright at the top (sky) and busy in the middle (vines), so the scrim is light
-  over the sky and deepest along the bottom and left, where the headline and the buttons sit.
-*/
-/*
-  Colour grade for the vineyard clip. The raw footage is canary yellow and lime green, louder than the
-  muted sage, forest and burgundy of the rest of the site. Mute it, then wash it toward the site teal.
-*/
-.hero-grade {
-  filter: saturate(0.6) contrast(0.95) brightness(0.96);
+/* The hand on the year ring turns about the middle of its drawing, from January to today. */
+.year-hand {
+  transform-origin: 300px 300px;
+  animation: year-hand 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-tint {
-  background-color: #2e5b52;
-  mix-blend-mode: color;
-  opacity: 0.3;
-}
-
-.hero-scrim {
-  background-image: linear-gradient( /* taste-skill-ignore: hero scrim, allowed by the brief */
-    180deg,
-    rgb(21 32 27 / 0.25) 0%,
-    rgb(21 32 27 / 0.45) 35%,
-    rgb(21 32 27 / 0.86) 72%,
-    rgb(21 32 27 / 0.92) 100%
-  );
-}
-
-@media (min-width: 768px) {
-  .hero-scrim {
-    background-image:
-      linear-gradient( /* taste-skill-ignore: hero scrim, allowed by the brief */
-        90deg,
-        rgb(21 32 27 / 0.72) 0%,
-        rgb(21 32 27 / 0.5) 55%,
-        rgb(21 32 27 / 0.1) 100%
-      ),
-      linear-gradient( /* taste-skill-ignore: hero scrim, allowed by the brief */
-        180deg,
-        rgb(21 32 27 / 0) 30%,
-        rgb(21 32 27 / 0.7) 100%
-      );
+@keyframes year-hand {
+  from {
+    transform: rotate(0deg);
   }
 }
 
@@ -186,9 +151,108 @@
     transition-delay: 0s !important;
   }
 
+  .year-hand {
+    animation: none;
+  }
+
   .hover\:scale-105:hover,
   .group:hover .group-hover\:scale-105 {
     --tw-scale-x: 1 !important;
     --tw-scale-y: 1 !important;
   }
+}
+
+
+/* Rendered 3D scenes: the canvas sits exactly over the first picture and replaces it once a frame is drawn. */
+.scene-frames { position: relative; pointer-events: none; }
+.scene-frames img, .scene-frames canvas { display: block; width: 100%; height: auto; }
+.scene-frames canvas { position: absolute; inset: 0; }
+.scene-frames:has(canvas[data-on]) img { visibility: hidden; }
+
+/* Thin sample site bar. Set the three colors to match the site (text needs 4.5:1 on the background). */
+:root { --sample-bar: 32px; }
+html[data-sample-bar='closed'] { --sample-bar: 0px; }
+.sample-bar {
+  --sb-bg: #15201b;
+  --sb-text: #f3f5f0;
+  --sb-link: #f3f5f0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 40px 0 12px;
+  overflow: hidden;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  font-size: 14px;
+  line-height: 32px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.sample-bar p { margin: 0; font: inherit; color: inherit; }
+.sample-bar a {
+  color: var(--sb-link);
+  font-weight: 600;
+  line-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sample-bar button {
+  position: absolute;
+  inset: 0 4px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+}
+.sample-bar button:hover { opacity: 0.75; }
+.sample-bar :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.sample-bar svg { display: block; width: 12px; height: 12px; }
+.sample-bar .sb-short { display: none; }
+html[data-sample-bar='closed'] .sample-bar { display: none; }
+html:not([data-sample-bar]) .sample-bar button { display: none; }
+@media (max-width: 719px) {
+  .sample-bar .sb-long { display: none; }
+  .sample-bar .sb-short { display: inline; }
+}
+@media (max-width: 359px) {
+  .sample-bar { gap: 8px; font-size: 13px; padding-left: 8px; padding-right: 34px; }
+}
+@media print { .sample-bar { display: none; } }
+@media (forced-colors: active) { .sample-bar { border-bottom: 1px solid; } }
+
+/* Photographs with depth (PhotoScene). The canvas sits exactly over the picture and shows once it has drawn. */
+.photo-scene { position: relative; overflow: hidden; pointer-events: none; }
+.photo-scene picture, .photo-scene span { display: contents; }
+.photo-scene img, .photo-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* The tiny turn keeps Chrome from leaving a strip undrawn when a sticky header covers part of the canvas. */
+.photo-scene canvas { opacity: 0; transform: rotate(0.001deg); }
+.photo-scene canvas[data-on] { opacity: 1; }
+
+/* Windows high contrast. The system swaps the colors, so chosen options and filled links need their own marks. */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) :not(svg, svg *, img, input) {
+    background: transparent !important;
+    color: HighlightText !important;
+  }
+  a:is([class*="bg-"], [class*="btn"], [class*="button"]):not(:focus-visible) { outline: 1px solid LinkText; outline-offset: -1px; }
+  :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 2px; }
 }

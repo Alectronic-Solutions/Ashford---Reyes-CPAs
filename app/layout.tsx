@@ -12,6 +12,7 @@ import { MobileActionBar } from '@/components/MobileActionBar';
 import { withBase } from '@/lib/basePath';
 import { site } from '@/lib/site';
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
+import ThankYou from '@/components/ThankYou';
 
 const fraunces = localFont({
   src: [
@@ -87,7 +88,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main" tabIndex={-1} className="outline-none focus-visible:shadow-none">{children}</main>
           <Footer />
           <MobileActionBar />
-          <DemoChat
+          <ThankYou />
+        <DemoChat
             site="ashford-reyes"
             name={site.shortName}
             note="AI assistant for a fictional firm. It gives general information, not tax advice, and it can make mistakes."
@@ -113,7 +115,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '--chat-radius': '0.75rem',
               '--chat-font': 'var(--font-figtree), system-ui, sans-serif',
               '--chat-head-font': 'var(--font-fraunces), Georgia, serif',
-              '--chat-lift': 'var(--action-bar-h, 0px)',
             }}
           />
         </Motion>

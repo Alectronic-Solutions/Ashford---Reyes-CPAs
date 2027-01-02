@@ -6,9 +6,9 @@ import { Rise, RiseGroup } from './Reveal';
 import { buttonClass } from './Button';
 import { AreaMap } from './AreaMap';
 import { useDepth } from './Depth';
-import { contactInfo, site } from '@/lib/site';
+import { contactInfo } from '@/lib/site';
 import { services } from '@/lib/services';
-import { ExampleNotice, type ExampleNoticeHandle } from './ExampleNotice';
+import { sayThanks } from './ThankYou';
 
 const clientTypes = ['Farm or winery', 'Small business', 'Family', 'Something else'];
 const needOptions = [...services.map((s) => s.name), 'Not sure yet'];
@@ -69,7 +69,6 @@ function Group({ legend, error, id, children }: { legend: string; error?: string
 }
 
 export function Contact() {
-  const notice = useRef<ExampleNoticeHandle>(null);
   const panel = useRef<HTMLDivElement>(null);
   const { scroll } = useDepth();
   // Before the script runs every step shows at once, so the form still works as one plain page.
@@ -150,20 +149,18 @@ export function Contact() {
         }
       }
     }
-    if (!site.formsLive) {
-      event.preventDefault();
-      event.currentTarget.reset();
-      setType('');
-      setNeeds([]);
-      setTiming('');
-      setReach('');
-      setName('');
-      setEmail('');
-      setPhone('');
-      setMessage('');
-      setStep(0);
-      notice.current?.open();
-    }
+    event.preventDefault();
+    event.currentTarget.reset();
+    setType('');
+    setNeeds([]);
+    setTiming('');
+    setReach('');
+    setName('');
+    setEmail('');
+    setPhone('');
+    setMessage('');
+    setStep(0);
+    sayThanks();
   }
 
   const toggleNeed = (value: string) =>
@@ -302,7 +299,7 @@ export function Contact() {
           <p className="mx-auto mt-6 max-w-[38ch] text-statement md:mx-0">
             Your first conversation is free, and we reply within one business day.
           </p>
-          <dl className="mt-10 grid gap-x-8 gap-y-4 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
+          <dl className="mt-10 grid gap-x-8 gap-y-4 sm:max-md:grid-cols-2">
             <div>
               <dt className="font-medium">Phone</dt>
               <dd>
@@ -314,12 +311,12 @@ export function Contact() {
             <div>
               <dt className="font-medium">Email</dt>
               <dd>
-                <a href={contactInfo.emailHref} className={`${contactLink} break-all md:max-lg:text-small md:max-lg:tracking-tight`}>
+                <a href={contactInfo.emailHref} className={`${contactLink} [overflow-wrap:anywhere]`}>
                   {contactInfo.email}
                 </a>
               </dd>
             </div>
-            <div className="sm:max-md:col-span-2 xl:col-span-2">
+            <div className="sm:max-md:col-span-2">
               <dt className="font-medium">Where we meet</dt>
               <dd>
                 {contactInfo.meetings} {contactInfo.hours}
@@ -330,29 +327,10 @@ export function Contact() {
 
         <Rise className="md:col-span-7 md:col-start-6 md:row-span-2 md:row-start-1 md:sticky md:top-28 md:self-start">
           <form
-            action={contactInfo.formAction}
-            method="POST"
             noValidate
             onSubmit={onSubmit}
             className="rounded-lg bg-bg p-6 shadow-lift md:p-10"
           >
-            <input type="hidden" name="_subject" value="New consultation request" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_next" value={`${site.url}/thanks`} />
-            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" />
-            {mounted && (
-              <>
-                <input type="hidden" name="client_type" value={type} />
-                <input type="hidden" name="needs" value={needs.join(', ')} />
-                <input type="hidden" name="timing" value={timing} />
-                <input type="hidden" name="reach" value={reach} />
-                <input type="hidden" name="name" value={name} />
-                <input type="hidden" name="email" value={email} />
-                <input type="hidden" name="phone" value={phone} />
-                <input type="hidden" name="message" value={message} />
-              </>
-            )}
-
             {mounted ? (
               <>
                 {/* Progress: a filled bar and the four step names, the current one in full ink. */}
@@ -410,10 +388,6 @@ export function Contact() {
               </div>
             )}
           </form>
-          <ExampleNotice
-            ref={notice}
-            onClose={() => panel.current?.querySelector<HTMLElement>('input, textarea')?.focus()}
-          />
         </Rise>
         <Rise className="md:col-span-5 md:col-start-1 md:row-start-2 md:self-start">
           <AreaMap />

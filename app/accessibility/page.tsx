@@ -13,7 +13,7 @@ export default function Page() {
     <LegalPage
       title="Accessibility"
       lede="Everyone should be able to read this site and reach us, however they browse."
-      updated="October 31, 2026"
+      updated="January 1, 2027"
       sections={[
         {
           heading: 'Our goal',
@@ -25,6 +25,7 @@ export default function Page() {
           heading: 'What we have done',
           body: [
             'Text and controls meet contrast requirements. Every page has a skip link, a logical heading order and labelled form fields. The background video can be paused, and it does not play at all when your device asks for reduced motion.',
+            'We check the site with automated tools, by keyboard alone and in high contrast mode. People who use a screen reader every day have not tested it yet.',
           ],
         },
         {

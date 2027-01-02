@@ -13,7 +13,7 @@ import { Stories } from '@/components/Proof';
 import { Rise, RiseGroup } from '@/components/Reveal';
 import { Contact } from '@/components/Contact';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -21,8 +21,9 @@ export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
 }
 
-export function generateMetadata({ params }: Props) {
-  const i = industry(params.slug);
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const i = industry(slug);
   if (!i) return {};
   return pageMetadata({
     title: i.name,
@@ -34,8 +35,9 @@ export function generateMetadata({ params }: Props) {
 
 const subhead = 'text-h2';
 
-export default function Page({ params }: Props) {
-  const i = industry(params.slug);
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const i = industry(slug);
   if (!i) notFound();
   const theirStories = stories.filter((s) => s.industry === i.slug);
 

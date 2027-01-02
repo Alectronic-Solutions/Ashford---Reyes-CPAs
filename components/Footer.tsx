@@ -146,7 +146,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-[90rem] flex-col gap-x-8 gap-y-3 px-5 pb-24 pt-6 text-center text-small md:flex-row md:text-left md:items-center md:justify-between md:px-8 md:pb-24 min-[1700px]:pb-10">
+      <div className="mx-auto flex max-w-[90rem] flex-col gap-x-8 gap-y-3 px-5 pb-24 pt-6 text-center text-small md:flex-row md:text-left md:items-center md:justify-between md:px-8 md:pb-10">
         <ul className="flex flex-wrap justify-center gap-x-6 md:justify-start">
           {legalLinks.map((l) => (
             <li key={l.href}>
@@ -155,6 +155,11 @@ export function Footer() {
               </Link>
             </li>
           ))}
+          <li>
+            <button type="button" data-ask className="inline-block py-3 text-bg/85 hover:text-bg hover:underline">
+              Ask a question
+            </button>
+          </li>
         </ul>
         <div className="flex flex-wrap items-center justify-center gap-x-6 md:justify-start">
           <a href="#main" className="inline-block py-3 text-bg/85 hover:text-bg hover:underline">

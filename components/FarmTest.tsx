@@ -29,7 +29,7 @@ export function FarmTest() {
               {(['farm', 'other'] as const).map((key) => (
                 <label key={key} className="block text-small font-medium">
                   {key === 'farm' ? 'Income from farming' : 'Everything else'}
-                  <span className="mt-1 flex items-center border border-ink/50 bg-bg pl-4 text-body shadow-well focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
+                  <span className="mt-1 flex items-center border border-ink/65 bg-bg pl-4 text-body shadow-well focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
                     <span aria-hidden="true">$</span>
                     <input inputMode="numeric" autoComplete="off" value={show(r[key])} onChange={(e) => set(i, key, e.target.value)} className="min-h-12 w-full bg-transparent px-2 tabular-nums outline-none" />
                   </span>

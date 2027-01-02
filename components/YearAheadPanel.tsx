@@ -225,7 +225,7 @@ export function YearAheadPanel({ buildToday }: { buildToday: Ymd }) {
                         </p>
                       </div>
                       <div>
-                        <p className="font-display text-h3 font-semibold">{d.label}</p>
+                        <h4 className="font-display text-h3 font-semibold">{d.label}</h4>
                         <p className="mx-auto mt-3 max-w-[56ch] md:mx-0">{d.handles}</p>
                       </div>
                     </li>

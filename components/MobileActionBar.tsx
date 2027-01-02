@@ -67,7 +67,7 @@ export function MobileActionBar() {
         <motion.aside
           ref={bar}
           aria-label="Quick contact"
-          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 bg-ink p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+          data-action-bar className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 bg-ink p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
           initial={{ y: '100%' }}
           animate={{ y: 0 }}
           exit={{ y: '100%' }}

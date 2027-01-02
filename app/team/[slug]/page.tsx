@@ -8,7 +8,7 @@ import { Rise, RiseGroup } from '@/components/Reveal';
 import { Tilt } from '@/components/Depth';
 import { buttonClass, textLink } from '@/components/Button';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -16,8 +16,9 @@ export function generateStaticParams() {
   return people.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: Props) {
-  const p = personBySlug(params.slug);
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const p = personBySlug(slug);
   if (!p) return {};
   return pageMetadata({
     title: `${p.name}, ${p.title}`,
@@ -27,8 +28,9 @@ export function generateMetadata({ params }: Props) {
   });
 }
 
-export default function Page({ params }: Props) {
-  const p = personBySlug(params.slug);
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const p = personBySlug(slug);
   if (!p) notFound();
   const others = people.filter((other) => other.slug !== p.slug).slice(0, 4);
 

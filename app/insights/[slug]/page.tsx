@@ -10,7 +10,7 @@ import { Rise, RiseGroup } from '@/components/Reveal';
 import { FarmTest } from '@/components/FarmTest';
 import { DepthPhoto } from '@/components/Depth';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -18,8 +18,9 @@ export function generateStaticParams() {
   return insights.map((a) => ({ slug: a.slug }));
 }
 
-export function generateMetadata({ params }: Props) {
-  const a = insight(params.slug);
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const a = insight(slug);
   if (!a) return {};
   return pageMetadata({
     title: a.title,
@@ -29,8 +30,9 @@ export function generateMetadata({ params }: Props) {
   });
 }
 
-export default function Page({ params }: Props) {
-  const a = insight(params.slug);
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const a = insight(slug);
   if (!a) notFound();
   const author = person(a.author);
   const more = insights.filter((other) => other.slug !== a.slug);
